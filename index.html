@@ -1,0 +1,2050 @@
+<!doctype html>
+<html lang="ru"><head><script>window.CRM_PRESET={"url":"https://munqbguldavrexqiergs.supabase.co","key":"sb_publishable_c8j7N_usy0VVi-79a1LQFw_oy4AB671"};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моя CRM</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--text:#1d2330;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--accent-soft:#e8efff;--good:#15803d;--good-soft:#e5f6ea;--bad:#b91c1c;--bad-soft:#fdecec;--warn:#a16207;--warn-soft:#fff5dc}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;color:var(--muted)}
+nav button:hover{background:#f1f2f4}
+nav button.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#status{margin-left:auto;font-size:12px;color:var(--muted)}
+#status.err{color:var(--bad);font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:20px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .label{color:var(--muted);font-size:12px}
+.kpi .value{font-size:21px;font-weight:700;margin-top:2px}
+.kpi .value.pos{color:var(--good)}.kpi .value.neg{color:var(--bad)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.toolbar h2{margin:0 auto 0 0;font-size:19px}
+.toolbar input,.toolbar select{width:auto}
+.btn{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;color:var(--text)}
+.btn:hover{background:#f6f7f9}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--bad)}
+.btn.small{padding:3px 8px;font-size:12px}
+input,select,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%;color:var(--text)}
+textarea{min-height:56px;resize:vertical}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.actions{white-space:nowrap;text-align:right}
+tr:hover td{background:#fafbfc}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;background:#eef0f3;white-space:nowrap}
+.badge.good{background:var(--good-soft);color:var(--good)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.blue{background:var(--accent-soft);color:var(--accent)}
+.badge.o0{background:#e6f0ff;color:#1d4ed8}.badge.o1{background:#f3e8ff;color:#7e22ce}.badge.o2{background:#e5f6ea;color:#15803d}.badge.o3{background:#fff1e6;color:#c2410c}
+.sumcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.sumcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.sumcard.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.sumcard .big{font-size:19px;font-weight:700;margin-top:4px}
+tr.group td{background:#f7f8fa;font-weight:600;border-top:2px solid var(--line)}
+.muted{color:var(--muted)}
+.small-text{font-size:12px}
+.empty{color:var(--muted);padding:18px;text-align:center}
+.note{background:var(--warn-soft);border:1px solid #f3e1b0;border-radius:10px;padding:10px 12px;margin-bottom:16px}
+.note.info{background:var(--accent-soft);border-color:#cfdcfb}
+.modal-bg{position:fixed;inset:0;background:rgba(15,20,30,.4);display:none;align-items:flex-start;justify-content:center;padding:40px 12px;overflow:auto;z-index:20}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:820px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.modal h2{margin:0 0 14px;font-size:18px}
+.modal .footer{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+table.items td{padding:4px;border:0}
+table.items th{padding:4px}
+table.items input{min-width:80px}
+.start{max-width:600px;margin:50px auto;text-align:center}
+.start .card{text-align:left}
+.start .btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.start .btn{padding:11px 14px;font-size:15px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:10px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.bar-pair{display:flex;align-items:flex-end;gap:2px;height:130px;width:100%;justify-content:center}
+.bar{width:42%;max-width:22px;border-radius:4px 4px 0 0;background:var(--accent)}
+.bar.p{background:#34a853}.bar.n{background:var(--bad)}
+.bar-label{font-size:11px;color:var(--muted);white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--accent)}
+.legend span.p::before{background:#34a853}
+.hist{border-left:3px solid var(--line);padding:4px 0 4px 10px;margin-bottom:10px}
+@media print{header,.toolbar .btn,td.actions{display:none}}
+</style>
+</head>
+<body>
+<header id="hdr" style="display:none">
+  <h1 id="shopName">Моя CRM</h1>
+  <nav id="nav"></nav>
+  <div id="status"></div>
+  <button class="btn small" id="hdrBackup" data-act="backup" style="display:none" title="Необязательно. Раз в неделю для подстраховки">💾 Копия в файл</button>
+</header>
+<main id="app"></main>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div class="modal-bg" id="dlgBg" style="z-index:40;align-items:center"><div class="modal" id="dlg" style="max-width:440px"></div></div>
+
+<script>
+'use strict';
+// исходный текст страницы — из него собирается файл программы для сотрудника
+const PAGE_SOURCE = '<!doctype html>\n' + document.documentElement.outerHTML;
+// программа открыта как сайт (https://…), а не как файл с компьютера
+const ON_WEB = /^https?:$/.test(location.protocol);
+const SITE_URL = ON_WEB ? location.origin + location.pathname.replace(/index\.html$/, '') : '';
+/* ================== Утилиты ================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today = () => iso(new Date());
+const addDays = (ds,n) => { const d = new Date(ds+'T00:00:00'); d.setDate(d.getDate()+n); return iso(d); };
+const daysBetween = (a,b) => Math.round((new Date(b+'T00:00:00') - new Date(a+'T00:00:00'))/864e5);
+const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.').replace(/\s/g,'')); return isFinite(n) ? n : 0; };
+const uid = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const fmtN = (v,d=2) => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(v);
+const money = v => fmtN(Math.round(v*100)/100) + ' ' + (D.meta.currency || '₴');
+const qtyf = v => fmtN(v,3);
+const fmtDate = ds => ds ? ds.split('-').reverse().join('.') : '';
+const fmtTime = s => { const d = new Date(s); return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes()); };
+const plural = (n, one, few, many) => { const a = Math.abs(n) % 100, b = a % 10; return a > 10 && a < 20 ? many : b === 1 ? one : b >= 2 && b <= 4 ? few : many; };
+const MONTHS = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+
+const STATUSES = {
+  new:['Новый','blue'], paid:['Оплачен','blue'], shipped:['Отправлен','warn'],
+  done:['Выполнен','good'], cancelled:['Отменён','bad'], returned:['Возврат','bad']
+};
+const SALE = new Set(['new','paid','shipped','done']); // эти статусы списывают товар со склада
+const CONFIRMED = new Set(['done']);                 // деньги получены — идут в выручку и прибыль
+const PENDING = new Set(['new','paid','shipped']);   // посылка в работе — деньги ожидаются, в выручку не идут
+const saleDate = o => o.doneDate || o.date;          // продажа считается в день получения денег
+const SOURCES = ['OLX','Сайт','Instagram','Telegram','Телефон','Другое'];
+const EXP_CATS = ['Реклама','Доставка','Упаковка','Комиссии и эквайринг','Аренда','Связь и интернет','Налоги','Прочее'];
+
+/* ================== Данные ================== */
+let D = null;
+const S = { tab:'dash', handle:null, mode:null, dirty:false, filters:{} };
+const ACTIONS = {}; // обработчики кнопок data-act
+
+function emptyData(){
+  return { app:'moya-crm', version:1,
+    meta:{ shop:'Мой магазин', currency:'₴', created:new Date().toISOString(), updated:null, lastBackup:null },
+    seq:{ order:1, receipt:1 },
+    products:[], receipts:[], orders:[], expenses:[], adjustments:[], log:[],
+    partners: defaultPartners(), payouts:[] };
+}
+function defaultPartners(){ return [{ id:'pt1', name:'Партнёр 1' }, { id:'pt2', name:'Партнёр 2' }]; }
+function normalize(d){
+  const e = emptyData();
+  if(!d || typeof d !== 'object') throw new Error('Файл не похож на данные CRM');
+  const out = Object.assign(e, d);
+  out.meta = Object.assign(emptyData().meta, d.meta||{});
+  out.seq = Object.assign({order:1,receipt:1}, d.seq||{});
+  for(const k of ['products','receipts','orders','expenses','adjustments','log','payouts']) if(!Array.isArray(out[k])) out[k]=[];
+  if(!Array.isArray(out.partners) || !out.partners.length) out.partners = defaultPartners();
+  out.log.forEach((l, i) => { if(!l.lid) l.lid = 'l-' + String(l.at || '').replace(/\D/g, '') + '-' + i; });
+  migrateOwners(out);
+  return out;
+}
+const prod = id => D.products.find(p => p.id === id);
+const pname = id => prod(id)?.name || '(удалённый товар)';
+const partnerName = id => id === 'shared' ? 'Общий (пополам)' : (D.partners.find(p => p.id === id)?.name || 'Не указан');
+const KEY = (pid, ow) => pid + '|' + (ow || '');
+const OWNERS = () => D.partners.map(p => p.id).concat(['']); // '' — без владельца (старые данные)
+// какая часть расхода приходится на партнёра: свой — целиком, общий — поровну
+function expShare(e, owner){
+  const a = num(e.amount);
+  if(!owner) return a;
+  if(e.payer === 'shared') return a / Math.max(1, D.partners.length);
+  return e.payer === owner ? a : 0;
+}
+function partnerTag(id){
+  if(!id || id === 'none') return '<span class="badge warn">без владельца</span>';
+  const i = D.partners.findIndex(x => x.id === id);
+  return `<span class="badge o${Math.max(0,i) % 4}">${esc(partnerName(id))}</span>`;
+}
+const itemTag = i => D.partners.length > 1 ? partnerTag(i.owner) : '';
+// сумма строк по владельцам: { ownerId: сумма }
+function splitByOwner(items, field){ const m = {}; items.forEach(i => { const o = i.owner || 'none'; m[o] = (m[o]||0) + num(i.qty)*num(i[field]); }); return m; }
+function splitText(items, field){
+  if(D.partners.length < 2) return '';
+  const m = splitByOwner(items, field), keys = Object.keys(m);
+  if(keys.length < 2) return '';
+  return keys.map(k => `<div class="small-text">${partnerTag(k)} ${money(m[k])}</div>`).join('');
+}
+function ownerOptions(sel, withShared){
+  return (withShared ? `<option value="shared" ${sel==='shared'?'selected':''}>Общий — пополам</option>` : `<option value="" ${!sel?'selected':''}>— не указан —</option>`) +
+    D.partners.map(p => `<option value="${p.id}" ${sel===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
+}
+// Старые данные: владелец был у товара. Переносим его в каждую строку (приоритет — владелец прихода).
+function migrateOwners(d){
+  const po = {}; d.products.forEach(p => po[p.id] = p.owner || '');
+  const isPartner = id => d.partners.some(p => p.id === id);
+  d.receipts.forEach(r => r.items.forEach(i => { if(i.owner === undefined || i.owner === null) i.owner = isPartner(r.owner) ? r.owner : (po[i.productId] || ''); }));
+  d.orders.forEach(o => o.items.forEach(i => { if(i.owner === undefined || i.owner === null) i.owner = po[i.productId] || ''; }));
+  d.adjustments.forEach(a => { if(a.owner === undefined || a.owner === null) a.owner = po[a.productId] || ''; });
+}
+
+function addLog(action, entity, id, summary, before){
+  D.log.push({ lid:uid('l'), at:new Date().toISOString(), action, entity, id, summary, before: before ? JSON.parse(JSON.stringify(before)) : undefined,
+    by: S.mode === 'cloud' ? myName() : undefined });
+  if(D.log.length > 2000) D.log.splice(0, D.log.length-2000);
+}
+
+/* ================== Расчёты ================== */
+// Остатки: m[товар] — всего, m[товар|партнёр] — у конкретного партнёра
+function stockMap(excludeOrderId){
+  const m = {};
+  const add = (pid, ow, q) => { m[pid] = (m[pid]||0) + q; const k = KEY(pid, ow); m[k] = (m[k]||0) + q; };
+  D.products.forEach(p => m[p.id] = 0);
+  D.receipts.forEach(r => r.items.forEach(i => add(i.productId, i.owner, num(i.qty))));
+  D.orders.forEach(o => { if(SALE.has(o.status) && o.id !== excludeOrderId) o.items.forEach(i => add(i.productId, i.owner, -num(i.qty))); });
+  D.adjustments.forEach(a => add(a.productId, a.owner, num(a.qty)));
+  return m;
+}
+const stockOf = (m, pid, ow) => m[KEY(pid, ow)] || 0;
+// Средневзвешенная закупочная цена: по товару в целом и по товару у каждого партнёра
+function costMap(){
+  const s = {}, q = {};
+  const add = (k, qty, c) => { s[k] = (s[k]||0) + qty*c; q[k] = (q[k]||0) + qty; };
+  D.receipts.forEach(r => r.items.forEach(i => { add(i.productId, num(i.qty), num(i.cost)); add(KEY(i.productId, i.owner), num(i.qty), num(i.cost)); }));
+  const m = {}; for(const k in q) m[k] = q[k] ? s[k]/q[k] : 0; return m;
+}
+const costOf = (c, pid, ow) => c[KEY(pid, ow)] ?? c[pid] ?? 0;
+function stockValueOf(m, c, pid, ow){
+  if(ow !== undefined) return Math.max(0, stockOf(m,pid,ow)) * costOf(c,pid,ow);
+  return OWNERS().reduce((a,o) => a + Math.max(0, stockOf(m,pid,o)) * costOf(c,pid,o), 0);
+}
+function stockByOwner(){
+  const m = stockMap(), c = costMap(), res = {};
+  OWNERS().forEach(o => res[o || 'none'] = { items:0, qty:0, value:0 });
+  D.products.forEach(p => { if(p.archived) return; OWNERS().forEach(o => { const st = stockOf(m,p.id,o); if(st > 0){ const r = res[o || 'none']; r.items++; r.qty += st; r.value += st*costOf(c,p.id,o); } }); });
+  return res;
+}
+// у кого из партнёров есть этот товар: [{owner, qty}]
+const stockOwners = (m, pid) => OWNERS().map(o => ({ owner:o, qty:stockOf(m,pid,o) })).filter(x => x.qty !== 0);
+function stockBreakdown(m, pid){
+  const l = stockOwners(m,pid); if(D.partners.length < 2 || !l.length) return '';
+  return l.map(x => `${partnerTag(x.owner)} ${qtyf(x.qty)}`).join(' ');
+}
+const lineSum = (items, f) => items.reduce((a,i) => a + num(i.qty)*num(i[f]), 0);
+const orderTotal = o => lineSum(o.items,'price');
+const receiptTotal = r => lineSum(r.items,'cost');
+
+// owner — id партнёра: только его партии товара, его продажи, его расходы и его доля общих
+function analytics(from, to, owner){
+  const days = Math.max(1, daysBetween(from,to)+1);
+  const cost = costMap(), stock = stockMap();
+  const mine = i => !owner || (i.owner || '') === owner;
+  const touched = new Set();
+  if(owner){
+    D.receipts.forEach(r => r.items.forEach(i => { if(mine(i)) touched.add(i.productId); }));
+    D.orders.forEach(o => o.items.forEach(i => { if(mine(i)) touched.add(i.productId); }));
+    D.adjustments.forEach(a => { if(mine(a)) touched.add(a.productId); });
+  }
+  const per = {};
+  D.products.forEach(p => { if(!owner || touched.has(p.id)) per[p.id] = { p, qty:0, pendQty:0, rev:0, cogs:0, lastSale:null }; });
+  let revenue=0, cogs=0, orders=0;
+  // ожидаемые деньги: посылки в работе на сегодня (от периода не зависят)
+  const pending = { revenue:0, cogs:0, orders:0 };
+  for(const o of D.orders){
+    if(!SALE.has(o.status)) continue;
+    o.items.forEach(i => { const x = per[i.productId]; if(x && mine(i) && (!x.lastSale || o.date > x.lastSale)) x.lastSale = o.date; });
+    if(PENDING.has(o.status)){
+      let any = false;
+      o.items.forEach(i => { if(!mine(i)) return; any = true; pending.revenue += num(i.qty)*num(i.price); pending.cogs += num(i.qty)*costOf(cost, i.productId, i.owner); const x = per[i.productId]; if(x) x.pendQty = (x.pendQty||0) + num(i.qty); });
+      if(any) pending.orders++;
+      continue;
+    }
+    const sd = saleDate(o);
+    if(sd < from || sd > to) continue;
+    let counted = false;
+    o.items.forEach(i => {
+      if(!mine(i)) return;
+      counted = true;
+      const q = num(i.qty), pr = num(i.price), c = costOf(cost, i.productId, i.owner);
+      revenue += q*pr; cogs += q*c;
+      const x = per[i.productId]; if(x){ x.qty += q; x.rev += q*pr; x.cogs += q*c; }
+    });
+    if(counted) orders++;
+  }
+  const expByCat = {}; let expenses = 0;
+  D.expenses.forEach(e => { if(e.date>=from && e.date<=to){ const v = expShare(e, owner); if(!v) return; expenses += v; expByCat[e.category||'Прочее'] = (expByCat[e.category||'Прочее']||0) + v; } });
+  let purchases = 0;
+  D.receipts.forEach(r => { if(r.date>=from && r.date<=to) r.items.forEach(i => { if(mine(i)) purchases += num(i.qty)*num(i.cost); }); });
+  let payouts = 0;
+  D.payouts.forEach(p => { if(p.date>=from && p.date<=to && (!owner || p.partnerId === owner)) payouts += num(p.amount); });
+  const t = today();
+  const rows = Object.values(per).map(x => {
+    const profit = x.rev - x.cogs, perDay = x.qty/days;
+    const st = owner ? stockOf(stock, x.p.id, owner) : (stock[x.p.id] || 0);
+    return { ...x, profit, margin: x.rev ? profit/x.rev*100 : null, perWeek: perDay*7, profitWeek: profit/days*7,
+      stock: st, daysStock: perDay > 0 ? st/perDay : (st > 0 ? Infinity : 0),
+      frozen: owner ? stockValueOf(stock, cost, x.p.id, owner) : stockValueOf(stock, cost, x.p.id),
+      idle: x.lastSale ? daysBetween(x.lastSale, t) : null, avgCost: owner ? costOf(cost, x.p.id, owner) : cost[x.p.id] };
+  });
+  // метки
+  const sold = rows.filter(r => r.qty > 0).sort((a,b) => b.profitWeek - a.profitWeek);
+  const hitCount = Math.max(1, Math.ceil(sold.length*0.2));
+  const hits = new Set(sold.slice(0,hitCount).filter(r => r.profit > 0).map(r => r.p.id));
+  rows.forEach(r => {
+    if(r.stock > 0 && r.qty === 0 && r.pendQty) r.tag = ['В пути','blue'];
+    else if(r.stock > 0 && r.qty === 0) r.tag = ['Не продаётся','bad'];
+    else if(r.margin !== null && r.margin < 10) r.tag = ['Низкая маржа','warn'];
+    else if(r.daysStock > 90 && r.daysStock !== Infinity) r.tag = ['Затоварен','warn'];
+    else if(hits.has(r.p.id)) r.tag = ['Хит','good'];
+    else if(r.qty > 0) r.tag = ['Норма',''];
+    else r.tag = ['—',''];
+  });
+  return { from, to, days, revenue, cogs, gross: revenue-cogs, expenses, net: revenue-cogs-expenses, orders,
+    avgCheck: orders ? revenue/orders : 0, purchases, payouts, expByCat, rows,
+    pending: { ...pending, profit: pending.revenue - pending.cogs },
+    stockValue: rows.reduce((a,r) => a + r.frozen, 0) };
+}
+function monthly(n, owner){
+  const res = []; const d = new Date(); d.setDate(1);
+  for(let k=n-1;k>=0;k--){
+    const m = new Date(d.getFullYear(), d.getMonth()-k, 1);
+    const from = iso(m), to = iso(new Date(m.getFullYear(), m.getMonth()+1, 0));
+    const a = analytics(from,to,owner);
+    res.push({ label: MONTHS[m.getMonth()] + (m.getMonth()===0 ? ' '+String(m.getFullYear()).slice(2) : ''), revenue:a.revenue, net:a.net });
+  }
+  return res;
+}
+
+/* ================== Сохранение ================== */
+const fsSupported = 'showSaveFilePicker' in window && 'showOpenFilePicker' in window;
+let saveTimer = null;
+function setStatus(t, err){ const s = $('#status'); s.textContent = t; s.className = err ? 'err' : ''; }
+function changed(){
+  S.dirty = true;
+  D.meta.updated = new Date().toISOString();
+  if(S.mode === 'cloud'){ saveCloudCache(); render(); clearTimeout(saveTimer); cloudStatus(); saveTimer = setTimeout(cloudPush, 300); return; }
+  try{ localStorage.setItem('moya-crm-mirror', JSON.stringify(D)); }catch(e){} // мгновенно, до любого закрытия окна
+  render(); clearTimeout(saveTimer); setStatus('Сохраняю…'); saveTimer = setTimeout(saveNow, 300);
+}
+// при закрытии/сворачивании окна — дописываем всё, что не успело сохраниться
+function flushSave(){ if(S.mode === 'cloud'){ clearTimeout(saveTimer); saveCloudCache(); if(pendingCount()) cloudPush({ keepalive:true }); return; } if(S.dirty && D){ clearTimeout(saveTimer); saveNow(); } }
+window.addEventListener('pagehide', flushSave);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') flushSave(); });
+async function saveNow(){
+  if(S.mode === 'cloud'){ saveCloudCache(); return cloudPush(); }
+  D.meta.updated = new Date().toISOString();
+  const txt = JSON.stringify(D, null, 1);
+  try{ localStorage.setItem('moya-crm-mirror', txt); }catch(e){}
+  if(S.mode === 'file' && S.handle){
+    try{
+      const w = await S.handle.createWritable(); await w.write(txt); await w.close();
+      S.dirty = false; setStatus('✓ Сохранено в файл «' + S.handle.name + '» в ' + new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
+    }catch(e){
+      setStatus('⚠ Не удалось сохранить в файл — нажмите «Сохранить» в настройках', true);
+    }
+  } else {
+    await kvSet('data', txt); // вторая копия внутри браузера (IndexedDB)
+    await saveSnapshot(txt);
+    S.dirty = false; setStatus('✓ Сохранено в ' + new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
+  }
+}
+async function loadBrowserData(){
+  let a = null, b = null;
+  try{ a = localStorage.getItem('moya-crm-mirror'); }catch(e){}
+  b = await kvGet('data');
+  const parse = t => { try{ return t ? JSON.parse(t) : null; }catch(e){ return null; } };
+  const da = parse(a), db = parse(b);
+  if(da && db) return (db.meta?.updated || '') > (da.meta?.updated || '') ? db : da;
+  return da || db;
+}
+const needFileCopy = () => S.mode === 'browser' && D.meta.updated && (!D.meta.lastBackup || (D.meta.updated > D.meta.lastBackup && Date.now() - new Date(D.meta.lastBackup) > 864e5));
+window.addEventListener('beforeunload', e => { if(S.dirty && S.mode === 'file'){ e.preventDefault(); e.returnValue = ''; } });
+
+// Автоматические версии по дням (внутри браузера, без файлов): хранятся последние 14 дней
+async function saveSnapshot(txt){
+  const day = today(); const list = (await kvGet('snaps')) || [];
+  await kvSet('snap-' + day, txt);
+  if(!list.includes(day)){
+    list.push(day); list.sort();
+    while(list.length > 14){ const old = list.shift(); try{ const db = await idb(); db.transaction('kv','readwrite').objectStore('kv').delete('snap-' + old); }catch(e){} }
+    await kvSet('snaps', list);
+  }
+}
+async function restoreSnapshot(day){
+  const txt = await kvGet('snap-' + day); if(!txt){ say('Версия не найдена'); return; }
+  if(!await ask('Вернуть данные к состоянию на конец дня ' + fmtDate(day) + '? Всё, что внесено после, пропадёт.')) return;
+  await kvSet('beforeRestore', JSON.stringify(D)); // чтобы можно было отменить восстановление
+  D = normalize(JSON.parse(txt)); addLog('Восстановление','Данные','', 'Возврат к версии ' + fmtDate(day)); changed(); S.tab = 'dash'; render();
+}
+
+// запоминаем последний файл (IndexedDB), чтобы не выбирать его каждый раз
+// Внутреннее хранилище браузера. В Safari для файлов на диске оно может не отвечать —
+// поэтому у каждой операции есть таймаут, и при сбое программа просто работает без него.
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_,rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+let idbBroken = false, idbConn = null;
+function idb(){
+  if(idbBroken) return Promise.reject(new Error('IndexedDB недоступна'));
+  if(idbConn) return idbConn;
+  idbConn = withTimeout(new Promise((res,rej) => {
+    const r = indexedDB.open('moya-crm',1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error('blocked'));
+  }), 1500).catch(e => { idbBroken = true; idbConn = null; throw e; });
+  return idbConn;
+}
+async function kvSet(k,v){ try{ const db = await idb(); await withTimeout(new Promise((res,rej)=>{ const t = db.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); t.oncomplete = res; t.onerror = () => rej(t.error); }), 1500); }catch(e){} }
+async function kvGet(k){ try{ const db = await idb(); return await withTimeout(new Promise((res,rej)=>{ const t = db.transaction('kv','readonly'); const r = t.objectStore('kv').get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }), 1500); }catch(e){ return null; } }
+
+const FILE_TYPES = [{ description:'Данные CRM', accept:{ 'application/json':['.json'] } }];
+async function createNewFile(){
+  try{
+    const h = await showSaveFilePicker({ suggestedName:'crm-dannye.json', types:FILE_TYPES });
+    S.handle = h; S.mode = 'file'; D = emptyData();
+    await kvSet('lastHandle', h); await saveNow(); boot();
+  }catch(e){ if(e.name !== 'AbortError') say('Не удалось создать файл: ' + e.message); }
+}
+async function openFile(h){
+  try{
+    if(!h){ [h] = await showOpenFilePicker({ types:FILE_TYPES }); }
+    const perm = await h.requestPermission({ mode:'readwrite' });
+    if(perm !== 'granted'){ say('Без разрешения на запись изменения не будут сохраняться в файл.'); return; }
+    const f = await h.getFile(); const txt = await f.text();
+    D = normalize(txt.trim() ? JSON.parse(txt) : emptyData());
+    S.handle = h; S.mode = 'file'; await kvSet('lastHandle', h);
+    setStatus('✓ Открыт файл «' + h.name + '»'); boot();
+  }catch(e){ if(e.name !== 'AbortError') say('Не удалось открыть файл: ' + e.message); }
+}
+async function startBrowserMode(){
+  const saved = await loadBrowserData();
+  D = saved ? normalize(saved) : emptyData(); S.mode = 'browser'; boot();
+  if(!saved) saveNow();
+}
+function importFromInput(file){
+  const r = new FileReader();
+  r.onload = () => { try{ D = normalize(JSON.parse(r.result)); S.mode = S.mode || 'browser'; addLog('Импорт','Файл','', 'Загружены данные из файла ' + file.name); boot(); changed(); }catch(e){ say('Не удалось прочитать файл: ' + e.message); } };
+  r.readAsText(file);
+}
+function downloadBackup(){
+  const blob = new Blob([JSON.stringify(D, null, 1)], { type:'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  const t = new Date();
+  a.download = 'crm-kopiya-' + today() + '_' + pad(t.getHours()) + '-' + pad(t.getMinutes()) + '.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  setPref('lastBackup', new Date().toISOString()); if(S.mode !== 'cloud'){ D.meta.lastBackup = pref('lastBackup'); changed(); } else render();
+  setTimeout(() => setStatus('✓ Копия сохранена в папку «Загрузки»'), 400);
+}
+
+/* ================== Облако (Supabase): общий доступ для двоих ================== */
+// Данные лежат в таблице records: одна строка = один товар / приход / заказ / расход / ...
+// Изменения отправляются построчно, поэтому двое могут работать одновременно и не затирают друг друга.
+const CLOUD_CFG_KEY = 'crm-cloud-config', CLOUD_SESSION_KEY = 'crm-cloud-session', CLOUD_CACHE_KEY = 'crm-cloud-cache';
+const KINDS = ['products','receipts','orders','expenses','adjustments','payouts','partners','log'];
+const C = { cfg:null, session:null, synced:{}, cursor:null, pushing:false, pushAgain:false, pulling:false,
+  online:true, error:null, expired:false, lastSync:null, lastFull:0, pendingRender:false, pollMs:10000, timer:null, note:'' };
+
+function lsGet(k){ try{ const t = localStorage.getItem(k); return t ? JSON.parse(t) : null; }catch(e){ return null; } }
+function lsSet(k,v){ try{ if(v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+// настройки конкретного компьютера (не синхронизируются)
+function pref(k){ return (lsGet('crm-prefs') || {})[k]; }
+function setPref(k,v){ const p = lsGet('crm-prefs') || {}; p[k] = v; lsSet('crm-prefs', p); }
+const nextNo = kind => Math.max(0, ...D[kind].map(x => num(x.no))) + 1;
+
+// одинаковая запись -> одинаковая строка (ключи по алфавиту), чтобы сравнивать с тем, что вернула база
+function stableStr(v){
+  if(v === null || typeof v !== 'object') return JSON.stringify(v === undefined ? null : v);
+  if(Array.isArray(v)) return '[' + v.map(stableStr).join(',') + ']';
+  return '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stableStr(v[k])).join(',') + '}';
+}
+function h32(s){ let h = 0x811c9dc5; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36) + '.' + s.length; }
+const hashOf = data => h32(stableStr(data));
+const recKey = (kind, id) => kind + '|' + id;
+const recId = (kind, x) => kind === 'log' ? x.lid : x.id;
+function currentRecords(){
+  const m = {};
+  KINDS.forEach(k => (D[k] || []).forEach(x => { const id = recId(k, x); if(id) m[recKey(k, id)] = { kind:k, id, data:x }; }));
+  m['meta|meta'] = { kind:'meta', id:'meta', data:{ shop:D.meta.shop, currency:D.meta.currency } };
+  return m;
+}
+function pendingCount(){
+  if(!D) return 0;
+  const cur = currentRecords(); let n = 0;
+  for(const k in cur) if(canWriteLocal(cur[k].kind, cur[k].data) && C.synced[k] !== hashOf(cur[k].data)) n++;
+  for(const k in C.synced) if(!cur[k] && C.synced[k] !== null) n++;
+  return n;
+}
+const modalBusy = () => $('#modalBg').classList.contains('open') || $('#dlgBg').classList.contains('open');
+const myEmail = () => (C.session && C.session.email) || '';
+const nameByEmail = em => { const p = D && D.partners.find(x => (x.email || '').toLowerCase() === (em || '').toLowerCase()); return p ? p.name : String(em || '').split('@')[0]; };
+
+/* ---------- запросы к серверу ---------- */
+async function cloudFetch(path, opt = {}, auth = true){
+  const url = C.cfg.url.replace(/\/+$/, '') + path;
+  const headers = Object.assign({ apikey:C.cfg.key, 'Content-Type':'application/json' }, opt.headers || {});
+  if(auth){ await ensureFreshToken(); headers.Authorization = 'Bearer ' + C.session.access_token; }
+  let res;
+  try{ res = await fetch(url, { method:opt.method || 'GET', headers, body:opt.body !== undefined ? JSON.stringify(opt.body) : undefined, keepalive:!!opt.keepalive }); }
+  catch(e){ throw Object.assign(new Error('Нет связи с сервером'), { network:true }); }
+  if(auth && res.status === 401 && !opt._retried){
+    let body = ''; try{ body = await res.clone().text(); }catch(e){}
+    if(/jwt|token|expired/i.test(body)){
+      if(await refreshSession()) return cloudFetch(path, Object.assign({}, opt, { _retried:true }), auth);
+      throw Object.assign(new Error('Вход истёк — войдите снова'), { auth:true });
+    }
+  }
+  const txt = await res.text(); let data = null;
+  try{ data = txt ? JSON.parse(txt) : null; }catch(e){ data = txt; }
+  if(!res.ok){
+    const msg = (data && (data.msg || data.message || data.error_description || data.error)) || ('Ошибка сервера ' + res.status);
+    throw Object.assign(new Error(msg), { status:res.status, code:data && data.code, data });
+  }
+  return data;
+}
+function saveSession(s){ C.session = s; lsSet(CLOUD_SESSION_KEY, s); }
+const sessionFrom = (d, email) => ({ access_token:d.access_token, refresh_token:d.refresh_token,
+  expires_at:Date.now() + (num(d.expires_in) || 3600) * 1000, email:String((d.user && d.user.email) || email || '').toLowerCase() });
+async function cloudLogin(email, password){
+  const d = await cloudFetch('/auth/v1/token?grant_type=password', { method:'POST', body:{ email, password } }, false);
+  saveSession(sessionFrom(d, email)); C.expired = false;
+}
+let refreshing = null;
+function refreshSession(){
+  if(refreshing) return refreshing;
+  refreshing = (async () => {
+    try{
+      const d = await cloudFetch('/auth/v1/token?grant_type=refresh_token', { method:'POST', body:{ refresh_token:C.session.refresh_token } }, false);
+      saveSession(sessionFrom(d, C.session.email)); return true;
+    }catch(e){ if(e.network) throw e; C.expired = true; return false; }
+    finally{ refreshing = null; }
+  })();
+  return refreshing;
+}
+async function ensureFreshToken(){
+  if(!C.session) throw Object.assign(new Error('Нужно войти'), { auth:true });
+  if(C.session.expires_at - Date.now() < 60000 && !(await refreshSession())) throw Object.assign(new Error('Вход истёк — войдите снова'), { auth:true });
+}
+// кто я и какая у меня роль; null — доступа нет (не выдан или закрыт владельцем)
+async function checkMe(){
+  const me = await cloudFetch('/rest/v1/rpc/whoami', { method:'POST', body:{} });
+  if(!me){ C.me = null; return false; }
+  const prevRole = C.me && C.me.role;
+  C.me = me; if(S.mode === 'cloud' && D) saveCloudCache();
+  if(prevRole && prevRole !== me.role && D){ C.lastFull = 0; boot(); }
+  return true;
+}
+
+/* ---------- кэш на этом компьютере ---------- */
+function saveCloudCache(){
+  if(S.mode !== 'cloud' || !D) return;
+  if(!lsSet(CLOUD_CACHE_KEY, { email:myEmail(), D, synced:C.synced, cursor:C.cursor, me:C.me })) C.error = 'Не хватает места в браузере для копии данных';
+}
+
+/* ---------- отправка изменений ---------- */
+async function cloudPush(opts = {}){
+  if(S.mode !== 'cloud' || !C.session || C.expired) return;
+  if(C.pushing){ C.pushAgain = true; return; }
+  C.pushing = true;
+  try{
+    const cur = currentRecords(), out = [], newHash = {};
+    for(const k in cur){ if(!canWriteLocal(cur[k].kind, cur[k].data)) continue; const h = hashOf(cur[k].data); if(C.synced[k] !== h){ out.push({ kind:cur[k].kind, id:cur[k].id, data:cur[k].data, deleted:false }); newHash[k] = h; } }
+    for(const k in C.synced){ if(!cur[k] && C.synced[k] !== null && canWriteLocal(k.slice(0, k.indexOf('|')), null)){ const i = k.indexOf('|'); out.push({ kind:k.slice(0,i), id:k.slice(i+1), data:null, deleted:true }); newHash[k] = null; } }
+    for(let i = 0; i < out.length; i += 400){
+      const part = out.slice(i, i + 400);
+      await cloudFetch('/rest/v1/records?on_conflict=kind,id', { method:'POST', headers:{ Prefer:'resolution=merge-duplicates,return=minimal' }, body:part, keepalive:!!opts.keepalive });
+      part.forEach(r => { const k = recKey(r.kind, r.id); C.synced[k] = newHash[k]; });
+      saveCloudCache();
+    }
+    C.online = true; C.error = null; if(out.length) C.lastSync = new Date();
+    if(!out.length && !C.lastSync) C.lastSync = new Date();
+  }catch(e){ cloudError(e); }
+  finally{
+    C.pushing = false; S.dirty = pendingCount() > 0;
+    if(C.pushAgain){ C.pushAgain = false; setTimeout(cloudPush, 50); }
+    cloudStatus();
+  }
+}
+
+/* ---------- получение изменений партнёра ---------- */
+async function fetchRows(since){
+  let rows = [], offset = 0;
+  for(;;){
+    const q = '/rest/v1/records?select=kind,id,data,deleted,updated_at,updated_by&order=updated_at.asc,kind.asc,id.asc&limit=1000&offset=' + offset +
+      (since ? '&updated_at=gte.' + encodeURIComponent(since) : '');
+    const part = await cloudFetch(q);
+    rows = rows.concat(part || []);
+    if(!part || part.length < 1000) break;
+    offset += 1000;
+  }
+  return rows;
+}
+// применяем строки с сервера; свои неотправленные изменения не трогаем — они уйдут следующими
+function applyRows(rows){
+  const cur = currentRecords(), who = new Set(); let n = 0;
+  for(const r of rows){
+    if(!C.cursor || r.updated_at > C.cursor) C.cursor = r.updated_at;
+    const k = recKey(r.kind, r.id);
+    const local = cur[k] ? hashOf(cur[k].data) : null;
+    if((C.synced[k] === undefined ? null : C.synced[k]) !== local) continue; // есть своё неотправленное изменение
+    const srv = r.deleted || r.data === null ? null : hashOf(r.data);
+    C.synced[k] = srv;
+    if(srv === local) continue;
+    if(r.kind === 'meta'){ if(r.data){ D.meta.shop = r.data.shop || D.meta.shop; D.meta.currency = r.data.currency || D.meta.currency; } }
+    else {
+      const arr = D[r.kind]; if(!Array.isArray(arr)) continue;
+      const idx = arr.findIndex(x => recId(r.kind, x) === r.id);
+      if(srv === null){ if(idx >= 0) arr.splice(idx, 1); }
+      else if(idx >= 0) arr[idx] = r.data; else arr.push(r.data);
+    }
+    n++; if(r.updated_by && r.updated_by.toLowerCase() !== myEmail()) who.add(r.updated_by);
+  }
+  if(n){ D.log.sort((a,b) => String(a.at||'').localeCompare(String(b.at||''))); D.partners.sort((a,b) => String(a.id).localeCompare(String(b.id))); }
+  return { n, who };
+}
+// если оба одновременно создали приход/заказ, у них мог оказаться один номер — более поздний получает следующий свободный
+function fixDuplicateNumbers(){
+  let changedAny = false;
+  for(const kind of ['receipts','orders']){
+    const list = D[kind].slice().sort((a,b) => String(a.created||'').localeCompare(String(b.created||'')) || String(a.id).localeCompare(String(b.id)));
+    let max = Math.max(0, ...list.map(x => num(x.no))); const seen = new Set();
+    for(const x of list){ if(seen.has(x.no)){ x.no = ++max; changedAny = true; } seen.add(x.no); }
+  }
+  return changedAny;
+}
+async function cloudPull(full){
+  if(S.mode !== 'cloud' || !C.session || C.expired || C.pulling || modalBusy()) return;
+  C.pulling = true;
+  try{
+    const since = full || !C.cursor ? null : new Date(new Date(C.cursor).getTime() - 60000).toISOString();
+    const rows = await fetchRows(since);
+    if(modalBusy()) return; // пока открыто окно редактирования — данные не меняем, заберём в следующий раз
+    const { n, who } = applyRows(rows);
+    if(full) C.lastFull = Date.now();
+    C.online = true; C.error = null; C.lastSync = new Date();
+    if(n){
+      if(fixDuplicateNumbers()) setTimeout(cloudPush, 50);
+      saveCloudCache();
+      if(who.size) C.note = '🔄 ' + [...who].map(nameByEmail).join(', ') + ' — новые изменения';
+      const a = document.activeElement;
+      if(a && $('#app').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) C.pendingRender = true; else render();
+    }
+  }catch(e){ cloudError(e); }
+  finally{ C.pulling = false; cloudStatus(); }
+}
+document.addEventListener('focusout', () => setTimeout(() => {
+  const a = document.activeElement;
+  if(C.pendingRender && !(a && $('#app').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) && !modalBusy()){ C.pendingRender = false; render(); }
+}, 50));
+async function cloudTick(){
+  if(S.mode !== 'cloud' || document.visibilityState === 'hidden' || !C.session || C.expired) return;
+  try{ if(!(await checkMe())) return notMemberScreen(); }catch(e){ cloudError(e); cloudStatus(); if(e.network || e.auth) return; }
+  await cloudPush();
+  await cloudPull(Date.now() - C.lastFull > 10 * 60000);
+}
+function startPolling(){
+  clearInterval(C.timer);
+  C.timer = setInterval(cloudTick, C.pollMs);
+}
+window.addEventListener('focus', () => cloudTick());
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') cloudTick(); });
+window.addEventListener('online', () => cloudTick());
+
+function cloudError(e){
+  if(e.network){ C.online = false; return; }
+  if(e.auth){ C.expired = true; return; }
+  if(e.code === '42501' || e.status === 403) C.error = 'Ваша почта не добавлена в список доступа';
+  else C.error = e.message;
+}
+function cloudStatus(){
+  if(S.mode !== 'cloud') return;
+  const n = pendingCount(), t = C.lastSync ? C.lastSync.toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' }) : '';
+  const el = $('#status'); el.style.cursor = C.expired ? 'pointer' : '';
+  if(C.expired) return setStatus('⚠ Вход истёк — нажмите, чтобы войти снова', true);
+  if(!C.online){ $('#status').title = SLEEP_HINT; return setStatus('⚠ Нет связи с базой — ' + (n ? n + ' изм. сохранены на этом Mac и отправятся сами' : 'показаны последние данные') + ' (наведите, чтобы узнать, что делать)', true); }
+  $('#status').title = '';
+  if(C.error) return setStatus('⚠ ' + C.error, true);
+  if(n || C.pushing) return setStatus('☁️ Отправляю…');
+  setStatus((C.note ? C.note + ' · ' : '') + '☁️ Синхронизировано' + (t ? ' ' + t : ''));
+}
+$('#status').addEventListener('click', () => { if(S.mode === 'cloud' && C.expired) loginScreen('Войдите снова — несохранённые изменения не потеряются, они отправятся сразу после входа.'); });
+
+/* ---------- запуск в облачном режиме ---------- */
+function buildFromRows(rows){
+  const d = emptyData(); d.partners = [];
+  KINDS.forEach(k => d[k] = []);
+  const synced = {};
+  for(const r of rows){
+    const k = recKey(r.kind, r.id);
+    if(r.deleted || r.data === null){ synced[k] = null; continue; }
+    if(r.kind === 'meta'){ d.meta.shop = r.data.shop || d.meta.shop; d.meta.currency = r.data.currency || d.meta.currency; }
+    else if(Array.isArray(d[r.kind])) d[r.kind].push(r.data);
+    synced[k] = hashOf(r.data);
+  }
+  const cursor = rows.reduce((m, r) => !m || r.updated_at > m ? r.updated_at : m, null);
+  d.log.sort((a,b) => String(a.at||'').localeCompare(String(b.at||''))); d.partners.sort((a,b) => String(a.id).localeCompare(String(b.id)));
+  return { d, synced, cursor };
+}
+function loadingScreen(text){ $('#hdr').style.display = 'none'; $('#app').innerHTML = `<div class="start"><h1>Моя CRM</h1><p class="muted">${esc(text)}</p></div>`; }
+async function startCloud(){
+  S.mode = 'cloud'; C.expired = false; C.error = null; C.note = '';
+  const cache = lsGet(CLOUD_CACHE_KEY);
+  if(cache && cache.D && cache.email === myEmail()){
+    D = normalize(cache.D); C.synced = cache.synced || {}; C.cursor = cache.cursor || null; C.me = cache.me || null;
+    boot(); cloudStatus();
+    try{ if(!(await checkMe())) return notMemberScreen(); }catch(e){ cloudError(e); if(C.expired) return loginScreen('Войдите снова.'); }
+    await cloudTick(); C.lastFull = Date.now();
+  } else {
+    loadingScreen('Загружаю данные из облака…');
+    try{
+      if(!(await checkMe())) return notMemberScreen();
+      const rows = await fetchRows(null);
+      const b = buildFromRows(rows);
+      D = normalize(b.d); C.synced = b.synced; C.cursor = b.cursor; C.lastFull = Date.now(); C.lastSync = new Date();
+      saveCloudCache(); boot(); await cloudPush();
+    }catch(e){
+      if(e.auth) return loginScreen('Войдите снова.');
+      $('#app').innerHTML = `<div class="start"><h1>Моя CRM</h1><div class="card"><p><b>Не удалось загрузить данные.</b></p><p class="muted">${esc(e.network ? 'Нет связи с базой. ' + SLEEP_HINT : e.message)}</p>
+        <div class="btns"><button class="btn primary" id="retry">Попробовать снова</button></div></div></div>`;
+      $('#retry').onclick = startCloud; return;
+    }
+  }
+  startPolling(); cloudStatus();
+}
+function notMemberScreen(){
+  clearInterval(C.timer);
+  // данные с этого Mac убираем: доступа больше нет
+  lsSet(CLOUD_CACHE_KEY, null); D = null; C.synced = {}; C.cursor = null; C.me = null;
+  $('#hdr').style.display = 'none';
+  $('#app').innerHTML = `<div class="start"><h1>Нет доступа</h1><div class="card">
+    <p>Вход выполнен как <b>${esc(myEmail())}</b>, но у этой почты нет доступа к данным магазина.</p>
+    <p class="muted small-text">Доступ выдаёт владелец магазина: Настройки → Доступ. Если доступ только что выдали — нажмите «Проверить снова».</p>
+    <div class="btns"><button class="btn primary" id="nmRetry">Проверить снова</button><button class="btn" id="nmOut">Войти с другой почтой</button></div></div></div>`;
+  $('#nmRetry').onclick = startCloud;
+  $('#nmOut').onclick = () => cloudLogout(true);
+}
+function loginScreen(msg){
+  clearInterval(C.timer);
+  $('#hdr').style.display = 'none';
+  $('#app').innerHTML = `<div class="start"><h1>Моя CRM</h1><p class="muted">Вход в общую базу магазина</p>
+    <div class="card">${msg ? `<div class="note info small-text">${esc(msg)}</div>` : ''}
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <label class="f">Почта<input id="lgEmail" type="email" autocomplete="username" value="${esc((C.session && C.session.email) || pref('lastEmail') || '')}"></label>
+        <label class="f">Пароль<input id="lgPass" type="password" autocomplete="current-password"></label></div>
+      <div id="lgErr" class="small-text" style="color:var(--bad);margin-bottom:8px"></div>
+      <div class="btns"><button class="btn primary" id="lgGo">Войти</button></div>
+      <details style="margin-top:14px" class="small-text"><summary style="cursor:pointer">Забыли пароль?</summary>
+        <p class="muted">Попросите владельца магазина выдать новый пароль: Настройки → Доступ → «Новый пароль».</p>
+        <p class="muted">Если пароль забыл сам владелец: на supabase.com откройте проект → SQL Editor и выполните (подставив свою почту и новый пароль):<br>
+        <code>update auth.users set encrypted_password = extensions.crypt('НОВЫЙ-ПАРОЛЬ', extensions.gen_salt('bf')) where email = 'ваша@почта';</code></p></details>
+      <p class="small-text" style="margin-top:14px"><a href="#" id="lgOff" class="muted">Отключить облако на этом Mac</a></p></div></div>`;
+  const go = async () => {
+    const email = $('#lgEmail').value.trim(), pass = $('#lgPass').value;
+    if(!email || !pass){ $('#lgErr').textContent = 'Введите почту и пароль'; return; }
+    $('#lgGo').disabled = true; $('#lgErr').textContent = 'Вхожу…';
+    try{
+      const prev = myEmail();
+      await cloudLogin(email, pass); setPref('lastEmail', email);
+      if(prev && prev !== myEmail()) lsSet(CLOUD_CACHE_KEY, null); // другой человек на этом Mac — чужой кэш не показываем
+      await startCloud();
+    }catch(e){
+      $('#lgGo').disabled = false;
+      $('#lgErr').textContent = e.network ? 'Нет связи с базой. ' + SLEEP_HINT :
+        /invalid login|invalid_grant|credentials/i.test(e.message) ? 'Неверная почта или пароль' :
+        /not confirmed/i.test(e.message) ? 'Почта не подтверждена. В Supabase создайте пользователя с галочкой «Auto Confirm User».' : e.message;
+    }
+  };
+  $('#lgGo').onclick = go;
+  $('#lgPass').addEventListener('keydown', e => { if(e.key === 'Enter') go(); });
+  $('#lgOff').onclick = async e => { e.preventDefault(); if(await ask('Отключить облако на этом Mac? Данные в облаке останутся. Чтобы подключиться снова, понадобится код подключения.', 'Отключить')) cloudDisconnect(); };
+  setTimeout(() => ($('#lgEmail').value ? $('#lgPass') : $('#lgEmail')).focus(), 30);
+}
+async function cloudLogout(keepCfg){
+  const n = pendingCount();
+  if(n && !C.expired && !await ask(`Есть ${n} изм., которые ещё не отправлены в облако. Они сохранятся на этом Mac и отправятся после следующего входа. Выйти?`, 'Выйти', false)) return;
+  clearInterval(C.timer);
+  try{ await cloudFetch('/auth/v1/logout', { method:'POST' }); }catch(e){}
+  const email = myEmail(); C.session = { email }; lsSet(CLOUD_SESSION_KEY, null);
+  C.session = null; if(keepCfg !== false) loginScreen();
+}
+function cloudDisconnect(){
+  clearInterval(C.timer);
+  lsSet(CLOUD_CFG_KEY, null); lsSet(CLOUD_SESSION_KEY, null);
+  C.cfg = null; C.session = null; S.mode = null; D = null;
+  startScreen();
+}
+const makeCode = cfg => 'CRM1-' + btoa(unescape(encodeURIComponent(JSON.stringify({ u:cfg.url, k:cfg.key }))));
+function parseCode(txt){
+  const m = String(txt || '').replace(/\s+/g, '').match(/CRM1-([A-Za-z0-9+/=]+)/);
+  if(!m) return null;
+  try{ const o = JSON.parse(decodeURIComponent(escape(atob(m[1])))); return o.u && o.k ? { url:o.u, key:o.k } : null; }catch(e){ return null; }
+}
+function codeScreen(){
+  $('#hdr').style.display = 'none';
+  $('#app').innerHTML = `<div class="start"><h1>Подключение к общей базе</h1><div class="card">
+    <p>Вставьте код подключения, который прислал партнёр (начинается с <b>CRM1-</b>).</p>
+    <textarea id="cdTxt" style="min-height:90px" placeholder="CRM1-…"></textarea>
+    <div id="cdErr" class="small-text" style="color:var(--bad);margin:6px 0"></div>
+    <div class="btns"><button class="btn primary" id="cdGo">Продолжить</button><button class="btn" id="cdBack">Назад</button></div></div></div>`;
+  $('#cdGo').onclick = () => {
+    const cfg = parseCode($('#cdTxt').value);
+    if(!cfg){ $('#cdErr').textContent = 'Код не распознан. Скопируйте его целиком.'; return; }
+    C.cfg = cfg; lsSet(CLOUD_CFG_KEY, cfg); loginScreen('Войдите со своей почтой и паролем.');
+  };
+  $('#cdBack').onclick = startScreen;
+  setTimeout(() => $('#cdTxt').focus(), 30);
+}
+
+/* ---------- мастер настройки (первое подключение) ---------- */
+/* ---------- настройка базы (SQL) ---------- */
+function setupSQL(ownerEmail, ownerName, ownerPartnerId){
+  const q = v => "'" + String(v ?? '').replace(/'/g, "''") + "'";
+  return `-- Моя CRM: общая база. Выполнить один раз: SQL Editor → вставить → Run
+-- (повторный запуск безопасен: данные и выданные доступы сохраняются)
+create extension if not exists pgcrypto with schema extensions;
+
+create table if not exists public.records (
+  kind text not null,
+  id text not null,
+  data jsonb,
+  deleted boolean not null default false,
+  updated_at timestamptz not null default clock_timestamp(),
+  updated_by text,
+  primary key (kind, id)
+);
+create index if not exists records_updated_at_idx on public.records (updated_at);
+
+-- кто имеет доступ: владелец, партнёры, менеджеры
+create table if not exists public.members (email text primary key);
+alter table public.members add column if not exists role text not null default 'manager';
+alter table public.members add column if not exists name text;
+alter table public.members add column if not exists partner_id text;
+alter table public.members add column if not exists active boolean not null default true;
+alter table public.members add column if not exists added_at timestamptz not null default now();
+
+-- владелец — вы
+insert into public.members (email, role, name, partner_id, active)
+values (lower(${q(ownerEmail)}), 'owner', ${q(ownerName)}, ${q(ownerPartnerId)}, true)
+on conflict (email) do update set role = 'owner', active = true;
+-- если вход владельца уже создан, но почта не подтверждена — подтверждаем
+update auth.users set email_confirmed_at = coalesce(email_confirmed_at, now()) where lower(email) = lower(${q(ownerEmail)});
+
+create or replace function public.my_email() returns text
+language sql stable as $$ select lower(coalesce(auth.jwt() ->> 'email', '')) $$;
+
+create or replace function public.my_role() returns text
+language sql stable security definer set search_path = public as $$
+  select role from public.members where lower(email) = public.my_email() and active
+$$;
+
+create or replace function public.is_member() returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.my_role() is not null
+$$;
+
+create or replace function public.whoami() returns json
+language sql stable security definer set search_path = public as $$
+  select json_build_object('email', m.email, 'role', m.role, 'name', m.name, 'partner_id', m.partner_id)
+  from public.members m where lower(m.email) = public.my_email() and m.active
+$$;
+
+-- менеджер не видит выплаты партнёрам и не меняет партнёров и настройки магазина
+create or replace function public.can_read(k text, d jsonb) returns boolean
+language sql stable security definer set search_path = public as $$
+  select case public.my_role()
+    when 'owner' then true
+    when 'partner' then true
+    when 'manager' then k <> 'payouts' and not (k = 'log' and coalesce(d ->> 'entity', '') = 'Партнёр')
+    else false end
+$$;
+create or replace function public.can_write(k text, d jsonb) returns boolean
+language sql stable security definer set search_path = public as $$
+  select case public.my_role()
+    when 'owner' then true
+    when 'partner' then true
+    when 'manager' then k not in ('payouts', 'partners', 'meta') and not (k = 'log' and coalesce(d ->> 'entity', '') = 'Партнёр')
+    else false end
+$$;
+
+-- управление доступом (только владелец)
+create or replace function public.list_members() returns json
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if public.my_role() is distinct from 'owner' then
+    raise exception 'Управлять доступом может только владелец' using errcode = '42501';
+  end if;
+  return (select coalesce(json_agg(json_build_object('email', email, 'role', role, 'name', name,
+            'partner_id', partner_id, 'active', active, 'added_at', added_at) order by added_at), '[]'::json)
+          from public.members);
+end;
+$$;
+
+create or replace function public.save_member(p_email text, p_role text, p_name text, p_partner_id text, p_active boolean)
+returns json language plpgsql security definer set search_path = public as $$
+declare e text := lower(trim(coalesce(p_email, '')));
+begin
+  if public.my_role() is distinct from 'owner' then
+    raise exception 'Управлять доступом может только владелец' using errcode = '42501';
+  end if;
+  if e !~ '^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$' then raise exception 'Почта указана с ошибкой'; end if;
+  if p_role not in ('partner', 'manager') then raise exception 'Неизвестная роль'; end if;
+  if e = public.my_email() then raise exception 'Доступ владельца изменить нельзя'; end if;
+  insert into public.members (email, role, name, partner_id, active)
+  values (e, p_role, nullif(trim(coalesce(p_name, '')), ''), nullif(p_partner_id, ''), coalesce(p_active, true))
+  on conflict (email) do update set role = excluded.role, name = excluded.name,
+    partner_id = excluded.partner_id, active = excluded.active;
+  return public.list_members();
+end;
+$$;
+
+create or replace function public.set_member_password(p_email text, p_password text) returns boolean
+language plpgsql security definer set search_path = public, extensions as $$
+declare e text := lower(trim(coalesce(p_email, ''))); n int;
+begin
+  if public.my_role() is distinct from 'owner' then
+    raise exception 'Управлять доступом может только владелец' using errcode = '42501';
+  end if;
+  if length(coalesce(p_password, '')) < 6 then raise exception 'Пароль должен быть не короче 6 символов'; end if;
+  if not exists (select 1 from public.members where email = e) then raise exception 'Сначала выдайте доступ этой почте'; end if;
+  update auth.users
+     set encrypted_password = extensions.crypt(p_password, extensions.gen_salt('bf')),
+         email_confirmed_at = coalesce(email_confirmed_at, now()),
+         updated_at = now()
+   where lower(email) = e;
+  get diagnostics n = row_count;
+  return n > 0;
+end;
+$$;
+
+-- время и автор каждого изменения ставит сервер
+create or replace function public.records_touch() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  new.updated_at := clock_timestamp();
+  new.updated_by := auth.jwt() ->> 'email';
+  return new;
+end;
+$$;
+drop trigger if exists records_touch on public.records;
+create trigger records_touch before insert or update on public.records
+  for each row execute function public.records_touch();
+
+-- защита данных
+alter table public.records enable row level security;
+alter table public.members enable row level security;
+drop policy if exists records_select on public.records;
+drop policy if exists records_insert on public.records;
+drop policy if exists records_update on public.records;
+create policy records_select on public.records for select to authenticated using (public.can_read(kind, data));
+create policy records_insert on public.records for insert to authenticated with check (public.can_write(kind, data));
+create policy records_update on public.records for update to authenticated
+  using (public.can_read(kind, data)) with check (public.can_write(kind, data));
+revoke all on public.records from anon, authenticated;
+revoke all on public.members from anon, authenticated;
+grant select, insert, update on public.records to authenticated;
+revoke execute on function public.list_members() from public, anon;
+revoke execute on function public.save_member(text, text, text, text, boolean) from public, anon;
+revoke execute on function public.set_member_password(text, text) from public, anon;
+grant execute on function public.is_member(), public.whoami(), public.list_members(),
+  public.save_member(text, text, text, text, boolean), public.set_member_password(text, text) to authenticated;
+grant execute on function public.is_member() to anon;
+`;
+}
+async function testConnection(cfg){
+  const old = C.cfg; C.cfg = cfg;
+  try{ await cloudFetch('/rest/v1/rpc/is_member', { method:'POST', body:{} }, false); return { ok:true }; }
+  catch(e){
+    if(e.network) return { ok:false, msg:'Нет связи. Проверьте адрес проекта (Project URL) и интернет.' };
+    if(e.status === 401 || /api key/i.test(e.message)) return { ok:false, msg:'Ключ не подходит. Скопируйте ключ anon public (или Publishable key) целиком.' };
+    if(e.status === 404 || /PGRST202|PGRST205|could not find|does not exist/i.test((e.code||'') + ' ' + e.message)) return { ok:false, msg:'Подключение есть, но база не настроена. Выполните SQL из шага 3 и нажмите «Run».' };
+    return { ok:false, msg:e.message };
+  } finally { C.cfg = old; }
+}
+const rpc = (fn, args) => cloudFetch('/rest/v1/rpc/' + fn, { method:'POST', body:args || {} });
+const ROLE_NAMES = { owner:'Владелец', partner:'Партнёр', manager:'Менеджер' };
+const myRole = () => (S.mode === 'cloud' && C.me && C.me.role) || 'owner';
+const isManager = () => S.mode === 'cloud' && myRole() === 'manager';
+const myName = () => (C.me && C.me.name) || nameByEmail(myEmail());
+// что менеджеру нельзя менять (то же правило проверяет база)
+function canWriteLocal(kind, data){
+  if(!isManager()) return true;
+  if(['payouts','partners','meta'].includes(kind)) return false;
+  return !(kind === 'log' && data && data.entity === 'Партнёр');
+}
+function genPassword(){
+  const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = '';
+  const r = new Uint32Array(8); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(r) : r.forEach((_, i) => r[i] = Math.random() * 1e9);
+  r.forEach(x => s += a[x % a.length]); return s.slice(0,4) + '-' + s.slice(4);
+}
+// файл программы для сотрудника: тот же файл, но с уже вписанным адресом базы — коды вводить не нужно
+function employeeFile(){
+  const preset = '<script>window.CRM_PRESET=' + JSON.stringify({ url:C.cfg.url, key:C.cfg.key }) + ';<\/script>';
+  const src = PAGE_SOURCE.replace(/<script>window\.CRM_PRESET=[^<]*<\/script>/g, '').replace(/<head>/i, '<head>' + preset);
+  const blob = new Blob([src], { type:'text/html' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'moya-crm.html';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+ACTIONS.employeeFile = () => { employeeFile(); setStatus('✓ Файл moya-crm.html сохранён в «Загрузки»'); };
+
+/* ---------- мастер первой настройки ---------- */
+function viewCloudSetup(){
+  const cfg = lsGet('crm-cloud-draft') || {};
+  const me = lsGet('crm-setup-me') || {};
+  const step = (n, title, body) => `<div class="card"><h3><span class="badge blue" style="margin-right:8px">Шаг ${n}</span>${title}</h3>${body}</div>`;
+  return `<div class="toolbar"><h2>Общий доступ <span class="badge good" style="margin-left:6px;vertical-align:middle">версия с «Доступом»</span></h2><button class="btn" data-act="tabSettings">← Назад в настройки</button></div>
+  <div class="note info small-text">Данные переедут в бесплатную облачную базу Supabase. Вы станете <b>владельцем</b> и сами будете выдавать доступ партнёру и менеджерам по их почте — в разделе «Доступ». Настройка делается один раз.</div>
+  ${step(1, 'Создайте бесплатный проект', `<ol style="margin:0;padding-left:20px;line-height:1.7">
+    <li>Откройте <b>supabase.com</b> → «Start your project» → зарегистрируйтесь.</li>
+    <li>Нажмите «New project». Название — например <b>crm</b>. Придумайте и запишите пароль базы. Регион — <b>Central EU (Frankfurt)</b>.</li>
+    <li>Нажмите «Create new project» и подождите 1–2 минуты.</li></ol>`)}
+  ${step(2, 'Выключите подтверждение почты письмом', `<ol style="margin:0;padding-left:20px;line-height:1.7">
+    <li>Слева <b>Authentication</b> → <b>Sign In / Providers</b> → строка <b>Email</b>.</li>
+    <li>Выключите <b>«Confirm email»</b> и нажмите <b>Save</b>.</li></ol>
+    <p class="muted small-text" style="margin-bottom:0">Это нужно, чтобы вы могли сами создавать входы сотрудникам прямо из программы. Посторонние всё равно ничего не увидят — доступ только у почт из вашего списка.</p>`)}
+  ${step(3, 'Ваша почта и SQL', `<div class="form-grid">
+      <label class="f">Ваша почта (вы будете владельцем)<input id="suEmail" type="email" value="${esc(me.email || '')}" placeholder="name@gmail.com"></label>
+      <label class="f">Вы в списке партнёров — это<select id="suPartner">${D.partners.map(p => `<option value="${p.id}" ${(me.partner || D.partners[0].id) === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label></div>
+    <button class="btn" data-act="showSQL">Показать SQL</button>
+    <div id="sqlBox" style="display:none;margin-top:10px">
+      <textarea id="sqlTxt" readonly style="min-height:160px;font-family:ui-monospace,Menlo,monospace;font-size:12px"></textarea>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button class="btn primary" data-act="copySQL">Скопировать SQL</button><span id="sqlCopied" class="small-text muted"></span></div>
+      <p class="small-text" style="margin-bottom:0">В Supabase слева откройте <b>SQL Editor</b> → вставьте (Cmd + V) → нажмите <b>Run</b>. Если Supabase предупредит о «destructive operations» — это нормально, нажмите «Run this query». Внизу должно появиться «Success».</p></div>`)}
+  ${step(4, 'Вставьте адрес и ключ проекта', `<p class="muted small-text" style="margin-top:0">Слева внизу шестерёнка <b>Project Settings</b>: в разделе <b>Data API</b> — «Project URL», в разделе <b>API Keys</b> — ключ <b>anon public</b> (или «Publishable key»).</p>
+    <div class="form-grid" style="grid-template-columns:1fr">
+      <label class="f">Project URL<input id="cfUrl" placeholder="https://xxxx.supabase.co" value="${esc(cfg.url || '')}"></label>
+      <label class="f">Ключ anon public / Publishable key<input id="cfKey" placeholder="eyJ… или sb_publishable_…" value="${esc(cfg.key || '')}"></label></div>
+    <button class="btn" data-act="testCloud">Проверить подключение</button> <span id="cfMsg" class="small-text"></span>`)}
+  ${step(5, 'Придумайте свой пароль и перенесите данные', `<p class="muted small-text" style="margin-top:0">С этой почтой и паролем вы будете входить в программу. Всё, что сейчас есть в программе, перенесётся в облако.</p>
+    <div class="form-grid"><label class="f">Пароль (не короче 6 символов)<input id="cfPass" type="password" autocomplete="new-password"></label><label class="f">Пароль ещё раз<input id="cfPass2" type="password" autocomplete="new-password"></label></div>
+    <button class="btn primary" data-act="connectCloud">Создать мой вход и перенести данные</button> <div id="cfConnMsg" class="small-text" style="margin-top:6px"></div>`)}`;
+}
+const SLEEP_HINT = 'Если интернет есть, скорее всего уснула база Supabase (так бывает после недели без работы). Откройте supabase.com → ваш проект → «Resume project», подождите 2–3 минуты и попробуйте снова. Данные при этом не теряются.';
+const validEmail = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+function readSetupMe(){
+  const me = { email:$('#suEmail').value.trim().toLowerCase(), partner:$('#suPartner').value };
+  lsSet('crm-setup-me', me); return me;
+}
+function readCfg(){
+  let url = $('#cfUrl').value.trim().replace(/\/+$/, ''), key = $('#cfKey').value.trim();
+  if(url && !/^https?:\/\//.test(url)) url = 'https://' + url;
+  url = url.replace(/\/(rest|auth)\/v1.*$/, '');
+  lsSet('crm-cloud-draft', { url, key });
+  return { url, key };
+}
+ACTIONS.tabSettings = () => { S.tab = 'settings'; render(); };
+ACTIONS.openCloudSetup = () => { S.tab = 'cloud'; render(); window.scrollTo(0,0); };
+ACTIONS.showSQL = () => {
+  const me = readSetupMe();
+  if(!validEmail(me.email)){ say('Укажите правильную почту.'); return; }
+  const p = D.partners.find(x => x.id === me.partner);
+  $('#sqlTxt').value = setupSQL(me.email, p ? p.name : '', me.partner); $('#sqlBox').style.display = '';
+};
+async function copyText(txt, el){
+  let ok = false;
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(txt); ok = true; } }catch(e){}
+  if(!ok){ try{ el.focus(); el.select(); ok = document.execCommand('copy'); }catch(e){} }
+  return ok;
+}
+ACTIONS.copySQL = async () => { const ok = await copyText($('#sqlTxt').value, $('#sqlTxt')); $('#sqlCopied').textContent = ok ? '✓ Скопировано' : 'Выделите текст и нажмите Cmd + C'; };
+ACTIONS.testCloud = async () => {
+  const cfg = readCfg(); const m = $('#cfMsg');
+  if(!cfg.url || !cfg.key){ m.style.color = 'var(--bad)'; m.textContent = 'Заполните оба поля'; return; }
+  m.style.color = ''; m.textContent = 'Проверяю…';
+  const r = await testConnection(cfg);
+  m.style.color = r.ok ? 'var(--good)' : 'var(--bad)'; m.textContent = r.ok ? '✓ Подключение работает, база настроена' : r.msg;
+};
+const authMsg = e => e.network ? 'Нет связи с сервером. Проверьте интернет.' :
+  /invalid login|invalid_grant|credentials/i.test(e.message) ? 'Неверная почта или пароль' :
+  /not confirmed|confirmation|sending/i.test(e.message) ? 'Почта не подтверждена: в Supabase включено «Confirm email». Выключите его (шаг 2), ещё раз выполните SQL из шага 3 и нажмите кнопку снова.' : e.message;
+ACTIONS.connectCloud = async () => {
+  const msg = $('#cfConnMsg'); const fail = t => { msg.style.color = 'var(--bad)'; msg.textContent = t; };
+  const me = readSetupMe(), cfg = readCfg(), pass = $('#cfPass').value;
+  if(!validEmail(me.email)) return fail('Укажите свою почту в шаге 3');
+  if(!cfg.url || !cfg.key) return fail('Заполните адрес и ключ в шаге 4');
+  if(pass.length < 6) return fail('Пароль должен быть не короче 6 символов');
+  if(pass !== $('#cfPass2').value) return fail('Пароли не совпадают');
+  msg.style.color = ''; msg.textContent = 'Проверяю подключение…';
+  const t = await testConnection(cfg); if(!t.ok) return fail(t.msg);
+  const undo = () => { C.cfg = null; C.session = null; C.me = null; lsSet(CLOUD_SESSION_KEY, null); };
+  C.cfg = cfg;
+  // создаём вход владельца; если такая почта уже зарегистрирована — просто входим
+  try{
+    msg.textContent = 'Создаю ваш вход…';
+    const d = await cloudFetch('/auth/v1/signup', { method:'POST', body:{ email:me.email, password:pass } }, false);
+    if(d && d.access_token) saveSession(sessionFrom(d, me.email));
+    else{ try{ await cloudLogin(me.email, pass); }catch(e3){ undo(); return fail(authMsg(e3)); } }
+  }catch(e){
+    if(e.network){ undo(); return fail(authMsg(e)); }
+    try{ await cloudLogin(me.email, pass); }
+    catch(e2){ undo(); return fail(/invalid|credentials/i.test(e2.message) ? 'Эта почта уже зарегистрирована в Supabase с другим паролем — введите тот пароль.' : authMsg(e2.message ? e2 : e)); }
+  }
+  let rows;
+  try{
+    C.me = await rpc('whoami');
+    if(!C.me || C.me.role !== 'owner'){ undo(); return fail('База не узнала вас как владельца. Проверьте почту в шаге 3 и выполните SQL ещё раз.'); }
+    msg.textContent = 'Проверяю, что уже есть в облаке…';
+    rows = await fetchRows(null);
+  }catch(e){ undo(); return fail(e.network ? 'Нет связи с сервером' : e.message); }
+  const live = rows.filter(r => !r.deleted && r.kind !== 'meta' && r.kind !== 'partners');
+  if(live.length){
+    if(!await ask(`В облаке уже есть данные (${live.length} записей). Загрузить их на этот Mac? Текущие данные этого Mac сохранятся в файл копии в «Загрузках».`, 'Загрузить из облака', false, 'Отмена')){ undo(); return fail('Подключение отменено'); }
+    downloadBackup();
+    const b = buildFromRows(rows); D = normalize(b.d); C.synced = b.synced; C.cursor = b.cursor;
+  } else {
+    C.synced = {}; C.cursor = null;
+    rows.forEach(r => { C.synced[recKey(r.kind, r.id)] = r.deleted || r.data === null ? null : hashOf(r.data); });
+  }
+  const p = D.partners.find(x => x.id === me.partner); if(p) p.email = me.email;
+  lsSet(CLOUD_CFG_KEY, cfg); setPref('lastEmail', me.email); lsSet('crm-cloud-draft', null);
+  S.mode = 'cloud'; C.expired = false; C.error = null; C.online = true;
+  addLog('Подключено облако', 'Данные', '', live.length ? 'Данные загружены из общей базы' : 'Данные перенесены в общую базу');
+  saveCloudCache();
+  msg.textContent = 'Переношу данные в облако…';
+  await cloudPush();
+  C.lastFull = Date.now(); startPolling();
+  S.tab = 'access'; boot(); cloudStatus();
+  say(pendingCount() ? 'Облако подключено, но часть данных ещё не отправлена (нет связи). Они отправятся сами, как только появится интернет.'
+                     : 'Готово! Данные в облаке, вы — владелец. Теперь здесь, в разделе «Доступ», выдайте доступ партнёру по его почте.');
+};
+
+/* ---------- раздел «Доступ» (только владелец) ---------- */
+let ACC = { list:null, err:'', last:null };
+async function loadMembers(){
+  try{ ACC.list = await rpc('list_members'); ACC.err = ''; }
+  catch(e){ ACC.err = e.network ? 'Нет связи — список доступа не загружен' : e.message; }
+  if(S.tab === 'access') render();
+}
+function viewAccess(){
+  if(S.mode !== 'cloud') return `<div class="toolbar"><h2>Доступ</h2></div><div class="card"><p>Сначала подключите общий доступ в «Настройках».</p></div>`;
+  if(myRole() !== 'owner') return `<div class="toolbar"><h2>Доступ</h2></div><div class="card"><p>Выдавать доступ может только владелец.</p></div>`;
+  if(!ACC.list && !ACC.err) setTimeout(loadMembers, 0);
+  const pOpts = D.partners.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  const last = ACC.last;
+  const rows = (ACC.list || []).map(m => {
+    const me = m.email === myEmail();
+    return `<tr${m.active ? '' : ' style="opacity:.55"'}><td>${esc(m.email)}${me ? ' <span class="muted small-text">(вы)</span>' : ''}</td><td>${esc(m.name || '')}</td>
+      <td>${badge([ROLE_NAMES[m.role] || m.role, m.role === 'owner' ? 'good' : m.role === 'partner' ? 'blue' : ''])}${m.partner_id && m.role !== 'manager' ? ` <span class="muted small-text">${esc(partnerName(m.partner_id))}</span>` : ''}</td>
+      <td>${m.active ? '<span class="badge good">есть доступ</span>' : '<span class="badge bad">закрыт</span>'}</td>
+      <td class="actions">${me ? '' : `<button class="btn small" data-act="memberPass" data-id="${esc(m.email)}">Новый пароль</button>
+        <button class="btn small" data-act="memberEdit" data-id="${esc(m.email)}">Изменить</button>
+        ${m.active ? `<button class="btn small danger" data-act="memberToggle" data-id="${esc(m.email)}">Закрыть доступ</button>` : `<button class="btn small" data-act="memberToggle" data-id="${esc(m.email)}">Вернуть доступ</button>`}`}</td></tr>`;
+  }).join('');
+  return `<div class="toolbar"><h2>🔐 Доступ</h2></div>
+  <p class="muted small-text" style="margin-top:-6px">Этот раздел видите только вы. Войти в программу и увидеть данные могут только почты из списка ниже.</p>
+  ${last ? `<div class="card" style="border-color:var(--good)"><h3>✓ Доступ выдан: ${esc(last.email)}</h3>
+    <p style="margin-top:0">Передайте человеку (например, в Telegram):</p>
+    ${ON_WEB ? '' : `<ol style="margin:0 0 10px;padding-left:20px;line-height:1.7"><li>файл программы — нажмите <b>«Скачать программу для сотрудника»</b> и отправьте файл <b>moya-crm.html</b> из «Загрузок»;</li><li>текст ниже с почтой и паролем.</li></ol>`}
+    <textarea id="lastTxt" readonly style="min-height:96px">${esc(ON_WEB
+      ? `Доступ к CRM магазина\nОткройте ссылку: ${SITE_URL}\nПочта: ${last.email}\nПароль: ${last.password}\nПосле входа смените пароль: Настройки → Сменить пароль.`
+      : `Доступ к CRM магазина\nОткройте файл moya-crm.html в Safari и войдите:\nПочта: ${last.email}\nПароль: ${last.password}\nПосле входа смените пароль: Настройки → Сменить пароль.`)}</textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">${ON_WEB ? '' : '<button class="btn primary" data-act="employeeFile">Скачать программу для сотрудника</button>'}<button class="btn ${ON_WEB ? 'primary' : ''}" data-act="copyLast">Скопировать текст</button><span id="lastCopied" class="small-text muted"></span><button class="btn small" data-act="hideLast" style="margin-left:auto">Скрыть</button></div></div>` : ''}
+  <div class="card"><h3>Выдать доступ</h3>
+    <div class="form-grid">
+      <label class="f">Почта *<input id="acEmail" type="email" placeholder="name@gmail.com"></label>
+      <label class="f">Имя<input id="acName" placeholder="Например: Ольга"></label>
+      <label class="f">Роль<select id="acRole"><option value="manager">Менеджер</option><option value="partner">Партнёр</option></select></label>
+      <label class="f" id="acPartnerWrap" style="display:none">Это партнёр<select id="acPartner">${pOpts}</select></label>
+      <label class="f">Временный пароль<div style="display:flex;gap:6px"><input id="acPass" value="${genPassword()}"><button class="btn small" type="button" data-act="genPass">↻</button></div></label>
+    </div>
+    <p class="muted small-text" style="margin-top:0"><b>Партнёр</b> видит и меняет всё, кроме этого раздела. <b>Менеджер</b> ведёт заказы, приходы, склад и расходы, но не видит выплаты и вкладку «Партнёры» и не меняет настройки магазина.</p>
+    <button class="btn primary" data-act="grantAccess">Выдать доступ</button> <span id="acMsg" class="small-text"></span></div>
+  <div class="card table-wrap"><h3>Кто имеет доступ</h3>
+    ${ACC.err ? `<div class="note">${esc(ACC.err)} <button class="btn small" data-act="reloadMembers">Повторить</button></div>` : ''}
+    ${ACC.list ? `<table><thead><tr><th>Почта</th><th>Имя</th><th>Роль</th><th>Статус</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : (ACC.err ? '' : '<div class="empty">Загрузка…</div>')}</div>
+  ${ON_WEB ? `<div class="card"><h3>Адрес программы</h3>
+    <p class="small-text" style="margin-top:0">Открывается с любого компьютера и телефона — нужно только войти со своей почтой и паролем.</p>
+    <code>${esc(SITE_URL)}</code></div>` : `<div class="card"><h3>Открыть программу на другом своём Mac</h3>
+    <p class="small-text" style="margin-top:0">Скачайте файл программы и откройте его на другом компьютере — останется только войти со своей почтой и паролем.</p>
+    <button class="btn" data-act="employeeFile">Скачать программу</button></div>`}`;
+}
+function bindAccess(){
+  const role = $('#acRole'); if(!role) return;
+  const sync = () => { $('#acPartnerWrap').style.display = role.value === 'partner' ? '' : 'none'; };
+  role.addEventListener('change', sync); sync();
+}
+ACTIONS.genPass = () => { $('#acPass').value = genPassword(); };
+ACTIONS.reloadMembers = () => { ACC.err = ''; ACC.list = null; render(); };
+ACTIONS.hideLast = () => { ACC.last = null; render(); };
+ACTIONS.copyLast = async () => { const ok = await copyText($('#lastTxt').value, $('#lastTxt')); $('#lastCopied').textContent = ok ? '✓ Скопировано' : 'Выделите текст и нажмите Cmd + C'; };
+// создать вход (или задать пароль существующему) — так, чтобы сотрудник мог войти с этим паролем
+async function ensureLogin(email, password){
+  try{ await cloudFetch('/auth/v1/signup', { method:'POST', body:{ email, password } }, false); }
+  catch(e){ if(e.network) throw e; }
+  const ok = await rpc('set_member_password', { p_email:email, p_password:password });
+  if(!ok) throw new Error('Не удалось создать вход для этой почты. Проверьте, что в Supabase выключено «Confirm email» (Authentication → Sign In / Providers → Email), и попробуйте снова.');
+}
+function linkPartnerEmail(email, partnerId){
+  let ch = false;
+  D.partners.forEach(p => {
+    if(p.id === partnerId && p.email !== email){ p.email = email; ch = true; }
+    else if(p.id !== partnerId && p.email === email){ p.email = ''; ch = true; }
+  });
+  if(ch) changed();
+}
+ACTIONS.grantAccess = async () => {
+  const m = $('#acMsg'), fail = t => { m.style.color = 'var(--bad)'; m.textContent = t; };
+  const email = $('#acEmail').value.trim().toLowerCase(), name = $('#acName').value.trim(), role = $('#acRole').value,
+    partner = role === 'partner' ? $('#acPartner').value : '', password = $('#acPass').value.trim();
+  if(!validEmail(email)) return fail('Укажите правильную почту');
+  if(email === myEmail()) return fail('Это ваша почта — у вас уже есть доступ владельца');
+  if(password.length < 6) return fail('Пароль должен быть не короче 6 символов');
+  const exists = (ACC.list || []).find(x => x.email === email);
+  if(exists && exists.active && !await ask(`У ${email} уже есть доступ. Обновить роль и задать новый пароль?`, 'Обновить', false)) return;
+  m.style.color = ''; m.textContent = 'Выдаю доступ…';
+  try{
+    ACC.list = await rpc('save_member', { p_email:email, p_role:role, p_name:name || (partner ? partnerName(partner) : ''), p_partner_id:partner, p_active:true });
+    await ensureLogin(email, password);
+  }catch(e){ return fail(e.network ? 'Нет связи с сервером' : e.message); }
+  if(partner) linkPartnerEmail(email, partner);
+  addLog('Выдан доступ', 'Доступ', email, `${email} — ${ROLE_NAMES[role]}`);
+  ACC.last = { email, password }; changed(); render(); window.scrollTo(0,0);
+};
+ACTIONS.memberToggle = async email => {
+  const x = (ACC.list || []).find(m => m.email === email); if(!x) return;
+  if(x.active && !await ask(`Закрыть доступ для ${email}? Человек больше не сможет войти и увидеть данные. Вернуть можно в любой момент.`, 'Закрыть доступ')) return;
+  try{ ACC.list = await rpc('save_member', { p_email:email, p_role:x.role, p_name:x.name || '', p_partner_id:x.partner_id || '', p_active:!x.active }); }
+  catch(e){ say(e.network ? 'Нет связи с сервером' : e.message); return; }
+  addLog(x.active ? 'Закрыт доступ' : 'Возвращён доступ', 'Доступ', email, email); changed(); render();
+};
+ACTIONS.memberPass = email => {
+  const pw = genPassword();
+  openModal('Новый пароль: ' + email, `<p class="muted small-text" style="margin-top:0">Старый пароль перестанет работать. Передайте новый человеку.</p>
+    <label class="f">Новый пароль<input id="mpPass" value="${pw}"></label>`, async () => {
+    const p = $('#mpPass').value.trim();
+    try{ await ensureLogin(email, p); }catch(e){ say(e.network ? 'Нет связи с сервером' : e.message); return false; }
+    addLog('Новый пароль', 'Доступ', email, email); changed();
+    ACC.last = { email, password:p }; setTimeout(() => { render(); window.scrollTo(0,0); }, 0);
+  });
+};
+ACTIONS.memberEdit = email => {
+  const x = (ACC.list || []).find(m => m.email === email); if(!x) return;
+  openModal('Доступ: ' + email, `<div class="form-grid">
+      <label class="f">Имя<input id="meName" value="${esc(x.name || '')}"></label>
+      <label class="f">Роль<select id="meRole"><option value="manager" ${x.role==='manager'?'selected':''}>Менеджер</option><option value="partner" ${x.role==='partner'?'selected':''}>Партнёр</option></select></label>
+      <label class="f" id="mePWrap">Это партнёр<select id="mePartner">${D.partners.map(p => `<option value="${p.id}" ${x.partner_id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label></div>`, async () => {
+    const role = $('#meRole').value, partner = role === 'partner' ? $('#mePartner').value : '';
+    try{ ACC.list = await rpc('save_member', { p_email:email, p_role:role, p_name:$('#meName').value.trim(), p_partner_id:partner, p_active:x.active }); }
+    catch(e){ say(e.network ? 'Нет связи с сервером' : e.message); return false; }
+    if(partner) linkPartnerEmail(email, partner); else D.partners.forEach(p => { if(p.email === email){ p.email = ''; changed(); } });
+    addLog('Изменён доступ', 'Доступ', email, `${email} — ${ROLE_NAMES[role]}`); changed();
+  });
+  const sync = () => { $('#mePWrap').style.display = $('#meRole').value === 'partner' ? '' : 'none'; };
+  $('#meRole').addEventListener('change', sync); sync();
+};
+ACTIONS.copyCode = async () => { const ok = await copyText($('#codeTxt').value, $('#codeTxt')); $('#codeCopied').textContent = ok ? '✓ Скопировано' : 'Выделите текст и нажмите Cmd + C'; };
+ACTIONS.syncNow = async () => { C.note = ''; await cloudPush(); await cloudPull(true); render(); };
+ACTIONS.logout = () => cloudLogout();
+ACTIONS.goAccess = () => { S.tab = 'access'; ACC.list = null; ACC.err = ''; render(); window.scrollTo(0,0); };
+ACTIONS.changePassword = () => {
+  openModal('Сменить пароль', `<div class="form-grid" style="grid-template-columns:1fr">
+    <label class="f">Новый пароль (не короче 6 символов)<input id="np1" type="password" autocomplete="new-password"></label>
+    <label class="f">Ещё раз<input id="np2" type="password" autocomplete="new-password"></label></div>`, async () => {
+    const a = $('#np1').value, b = $('#np2').value;
+    if(a.length < 6){ say('Пароль должен быть не короче 6 символов'); return false; }
+    if(a !== b){ say('Пароли не совпадают'); return false; }
+    try{ await cloudFetch('/auth/v1/user', { method:'PUT', body:{ password:a } }); say('Пароль изменён'); }
+    catch(e){ say('Не удалось сменить пароль: ' + (e.network ? 'нет связи' : e.message)); return false; }
+  });
+};
+function cloudSettingsCard(){
+  if(S.mode === 'cloud'){
+    const owner = myRole() === 'owner';
+    return `<div class="card"><h3>☁️ Ваш вход</h3>
+    <p>Вы вошли как <b>${esc(myName())}</b> <span class="muted">(${esc(myEmail())})</span> — ${esc((ROLE_NAMES[myRole()] || '').toLowerCase())}. Данные общие и обновляются у всех сами.</p>
+    ${owner ? `<button class="btn primary" data-act="goAccess">🔐 Доступ: кто может входить</button>` : ''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn" data-act="syncNow">Обновить сейчас</button>
+      <button class="btn" data-act="changePassword">Сменить пароль</button>
+      <button class="btn danger" data-act="logout">Выйти</button></div></div>`;
+  }
+  return `<div class="card"><h3>☁️ Общий доступ <span class="badge good" style="margin-left:6px">версия с «Доступом»</span></h3>
+    <p>Сейчас данные есть только на этом Mac. Подключите облако, чтобы вы, партнёр и менеджеры работали с одними и теми же данными — каждый со своей почтой и паролем.</p>
+    <button class="btn primary" data-act="openCloudSetup">Настроить общий доступ</button></div>`;
+}
+
+/* ================== Стартовый экран ================== */
+async function startScreen(){
+  $('#hdr').style.display = 'none';
+  C.cfg = lsGet(CLOUD_CFG_KEY);
+  if(!C.cfg && window.CRM_PRESET && window.CRM_PRESET.url){ C.cfg = { url:window.CRM_PRESET.url, key:window.CRM_PRESET.key }; lsSet(CLOUD_CFG_KEY, C.cfg); }
+  if(C.cfg){ C.session = lsGet(CLOUD_SESSION_KEY); return C.session ? startCloud() : loginScreen(); }
+  if(!fsSupported){ // Safari: сразу открываем сохранённые данные, без лишних вопросов
+    const saved = await loadBrowserData();
+    if(saved){ D = normalize(saved); S.mode = 'browser'; boot(); return; }
+  }
+  const last = fsSupported ? await kvGet('lastHandle') : null;
+  $('#app').innerHTML = `<div class="start">
+    <h1>Моя CRM</h1>
+    <p class="muted">Все данные хранятся в одном файле на вашем компьютере. Интернет не нужен.</p>
+    <div class="card">
+      ${fsSupported ? `
+        <div class="btns">
+          ${last ? `<button class="btn primary" id="sLast">Продолжить с файлом «${esc(last.name)}»</button>` : ''}
+          <button class="btn ${last?'':'primary'}" id="sNew">Начать с нуля (создать файл данных)</button>
+          <button class="btn" id="sOpen">Открыть существующий файл данных</button>
+        </div>
+        <p class="muted small-text" style="margin-top:14px">Совет: сохраните файл данных в папку, которая синхронизируется с облаком, — так появится автоматическая резервная копия.</p>`
+      : `<p>Данные будут сохраняться в Safari автоматически. Для надёжности время от времени нажимайте кнопку <b>«💾 Копия в файл»</b> вверху — копия ляжет в «Загрузки».</p>
+        <div class="btns">
+          <button class="btn primary" id="sBrowser">Начать работу</button>
+          <label class="btn" style="text-align:center">Восстановить из файла копии (crm-kopiya….json)<input type="file" accept=".json" id="sImport" hidden></label>
+        </div>`}
+      <div class="btns" style="margin-top:10px"><button class="btn" id="sCode">☁️ У меня есть код подключения (общая база с партнёром)</button></div>
+    </div></div>`;
+  $('#sLast')?.addEventListener('click', () => openFile(last));
+  $('#sNew')?.addEventListener('click', createNewFile);
+  $('#sOpen')?.addEventListener('click', () => openFile());
+  $('#sBrowser')?.addEventListener('click', startBrowserMode);
+  $('#sCode')?.addEventListener('click', codeScreen);
+  $('#sImport')?.addEventListener('change', e => { if(e.target.files[0]){ S.mode='browser'; importFromInput(e.target.files[0]); } });
+}
+
+/* ================== Каркас ================== */
+const TABS = [['dash','Сводка'],['orders','Заказы'],['receipts','Приходы'],['products','Товары и склад'],['expenses','Расходы'],['partners','Партнёры'],['reports','Отчёты'],['settings','Настройки']];
+function boot(){
+  $('#hdr').style.display = 'flex';
+  $('#hdrBackup').style.display = (S.mode === 'browser' || S.mode === 'cloud') && !isManager() ? '' : 'none';
+  try{ const p = navigator.storage && navigator.storage.persist && navigator.storage.persist(); if(p && p.catch) p.catch(() => {}); }catch(e){} // просим браузер хранить данные постоянно
+  const tabs = TABS.filter(([k]) => !(k === 'partners' && isManager())).concat(S.mode === 'cloud' && myRole() === 'owner' ? [['access','Доступ']] : []);
+  if(isManager() && ['partners','access','cloud'].includes(S.tab)) S.tab = 'dash';
+  $('#nav').innerHTML = tabs.map(([k,t]) => `<button data-tab="${k}">${t}</button>`).join('');
+  $('#nav').onclick = e => { const b = e.target.closest('[data-tab]'); if(b){ S.tab = b.dataset.tab; render(); window.scrollTo(0,0); } };
+  render();
+}
+function render(){
+  if(!D) return;
+  $('#shopName').textContent = D.meta.shop || 'Моя CRM';
+  document.title = (D.meta.shop || 'Моя CRM') + ' — CRM';
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === S.tab));
+  const views = { dash:viewDash, orders:viewOrders, receipts:viewReceipts, products:viewProducts, expenses:viewExpenses, reports:viewReports, partners:viewPartners, settings:viewSettings, cloud:viewCloudSetup, access:viewAccess };
+  $('#app').innerHTML = views[S.tab]();
+  bindView();
+  if(S.tab === 'settings' && S.mode !== 'cloud') fillSnapList();
+  if(S.tab === 'access') bindAccess();
+}
+// обработчики кликов по data-act
+function bindView(){
+  $('#app').querySelectorAll('[data-filter]').forEach(el => el.addEventListener(el.tagName==='INPUT' && el.type==='search' ? 'input' : 'change', () => {
+    S.filters[el.dataset.filter] = el.value;
+    if(el.type === 'search'){ const pos = el.selectionStart; render(); const n = $(`[data-filter="${el.dataset.filter}"]`); if(n){ n.focus(); n.setSelectionRange(pos,pos); } }
+    else render();
+  }));
+  $('#app').querySelectorAll('[data-status-of]').forEach(el => el.addEventListener('change', () => setOrderStatus(el.dataset.statusOf, el.value)));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const fn = ACTIONS[b.dataset.act]; if(fn){ e.preventDefault(); fn(b.dataset.id, b); }
+});
+const f = k => S.filters[k] ?? '';
+const kpi = (label, value, cls='') => `<div class="kpi"><div class="label">${label}</div><div class="value ${cls}">${value}</div></div>`;
+const badge = ([t,c]) => `<span class="badge ${c||''}">${esc(t)}</span>`;
+// плитка «Ожидается»: деньги с посылок, которые ещё не забрали (в выручку не входят)
+const pendingKpi = p => `<div class="kpi" style="border-style:dashed;background:#fcfcfd" title="Заказы в статусах Новый, Оплачен, Отправлен. Попадут в выручку, когда вы поставите «Выполнен»."><div class="label">⏳ Ожидается (${p.orders} ${plural(p.orders,'заказ','заказа','заказов')} в работе)</div><div class="value" style="color:var(--warn)">${money(p.revenue)}</div><div class="muted small-text">из них прибыль ≈ ${money(p.profit)}</div></div>`;
+function ownerFilterSelect(key){
+  return `<select data-filter="${key}"><option value="">Все партнёры</option>${D.partners.map(x => `<option value="${x.id}" ${f(key)===x.id?'selected':''}>Только ${esc(x.name)}</option>`).join('')}</select>`;
+}
+function monthOptions(key, list){
+  const months = [...new Set(list.map(x => (x.date||'').slice(0,7)).filter(Boolean))].sort().reverse();
+  const cur = today().slice(0,7); if(!months.includes(cur)) months.unshift(cur);
+  return `<select data-filter="${key}"><option value="">Все месяцы</option>${months.map(m => `<option value="${m}" ${f(key)===m?'selected':''}>${MONTHS[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join('')}</select>`;
+}
+
+/* ================== Сводка ================== */
+function viewDash(){
+  const t = today(), ms = t.slice(0,8)+'01';
+  const day = analytics(t,t), month = analytics(ms,t), d30 = analytics(addDays(t,-29), t);
+  const stock = stockMap(), cost = costMap();
+  const stockValue = D.products.reduce((a,p) => a + stockValueOf(stock, cost, p.id), 0);
+  const low = D.products.filter(p => !p.archived && ((num(p.minStock) > 0 && stock[p.id] <= num(p.minStock)) || stock[p.id] < 0));
+  const active = D.orders.filter(o => ['new','paid','shipped'].includes(o.status)).sort((a,b) => a.date.localeCompare(b.date));
+  const idle = d30.rows.filter(r => r.tag[0] === 'Не продаётся' && !r.p.archived).sort((a,b) => b.frozen - a.frozen).slice(0,5);
+  const lb = pref('lastBackup') || D.meta.lastBackup; const needBackup = !lb || (Date.now() - new Date(lb)) > 7*864e5;
+  let html = '';
+  if(!D.products.length) html += `<div class="note info"><b>С чего начать:</b> 1) добавьте товары во вкладке «Товары и склад», 2) внесите приход товара во вкладке «Приходы», 3) оформляйте заказы. Отчёты посчитаются сами.</div>`;
+  if(needBackup && D.products.length) html += `<div class="note">Резервная копия ${lb ? 'не делалась больше недели' : 'ещё ни разу не делалась'}. <button class="btn small" data-act="backup">Скачать копию сейчас</button></div>`;
+  html += `<div class="toolbar"><h2>Сводка</h2>
+    <button class="btn primary" data-act="newOrder">+ Заказ</button>
+    <button class="btn" data-act="newReceipt">+ Приход</button>
+    <button class="btn" data-act="newExpense">+ Расход</button></div>
+  <div class="grid">
+    ${kpi('Получено сегодня', money(day.revenue))}
+    ${kpi('Выручка за месяц (получено)', money(month.revenue))}
+    ${kpi('Чистая прибыль за месяц', money(month.net), month.net>=0?'pos':'neg')}
+    ${kpi('Выполнено заказов за месяц', month.orders)}
+    ${pendingKpi(month.pending)}
+    ${kpi('Товар на складе (по закупке)', money(stockValue))}
+  </div>
+  <div class="cols">
+    <div class="card"><h3>Заказы в работе (${active.length})${active.length ? ` <span class="muted small-text" style="font-weight:400">· ожидается ${money(active.reduce((a,o) => a + orderTotal(o), 0))}</span>` : ''}</h3>
+      ${active.length ? `<table><tbody>${active.slice(0,10).map(o => `<tr><td>№${o.no}<div class="muted small-text">${fmtDate(o.date)}</div></td><td>${esc(o.customer||'—')}<div class="muted small-text">${esc(o.items.map(i => pname(i.productId)+' ×'+qtyf(num(i.qty))).join(', '))}</div></td><td class="num">${money(orderTotal(o))}</td><td>${badge(STATUSES[o.status])}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Нет заказов в работе</div>'}
+    </div>
+    <div class="card"><h3>Нужно пополнить (${low.length})</h3>
+      ${low.length ? `<table><tbody>${low.map(p => `<tr><td>${esc(p.name)}</td><td class="num">${qtyf(stock[p.id])} шт.</td><td class="num muted">мин. ${qtyf(num(p.minStock))}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Всё в порядке. Минимальный остаток задаётся в карточке товара.</div>'}
+    </div>
+    <div class="card"><h3>Не продавались 30 дней</h3>
+      ${idle.length ? `<table><tbody>${idle.map(r => `<tr><td>${esc(r.p.name)}</td><td class="num">${qtyf(r.stock)} шт.</td><td class="num">заморожено ${money(r.frozen)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Таких товаров нет</div>'}
+    </div>
+    <div class="card"><h3>Последние изменения</h3>
+      ${D.log.length ? D.log.slice(-8).reverse().map(l => `<div class="small-text" style="margin-bottom:6px"><span class="muted">${fmtTime(l.at)}${l.by ? ' · ' + esc(l.by) : ''}</span> · ${esc(l.action)}: ${esc(l.summary)}</div>`).join('') : '<div class="empty">Пока пусто</div>'}
+    </div>
+  </div>`;
+  return html;
+}
+
+/* ================== Товары ================== */
+function viewProducts(){
+  const stock = stockMap(), cost = costMap(), q = f('pq').toLowerCase(), showArch = f('parch') === '1';
+  const own = f('powner'), ow = own === 'none' ? '' : own; // ow: id партнёра или '' (без владельца)
+  const has = p => D.receipts.some(r => r.items.some(i => i.productId === p.id && (i.owner||'') === ow)) || stockOf(stock, p.id, ow) !== 0;
+  const list = D.products.filter(p => (showArch || !p.archived) && (!own || has(p)) && (!q || (p.name+' '+(p.sku||'')+' '+(p.category||'')).toLowerCase().includes(q)))
+    .sort((a,b) => a.name.localeCompare(b.name,'ru'));
+  const valOf = p => own ? stockValueOf(stock, cost, p.id, ow) : stockValueOf(stock, cost, p.id);
+  const total = list.reduce((a,p) => a + valOf(p), 0);
+  const sb = stockByOwner();
+  const multi = D.partners.length > 1;
+  const card = (key, title, r) => `<button class="sumcard ${own===key?'active':''}" data-act="ownerFilter" data-id="${key}">
+      <div>${title}</div><div class="big">${qtyf(r.qty)} шт. · ${money(r.value)}</div><div class="muted small-text">${r.items} позиций в наличии</div></button>`;
+  const hasNone = sb.none.items > 0 || D.receipts.some(r => r.items.some(i => !i.owner));
+  const cards = multi ? `<div class="sumcards">${D.partners.map(pt => card(pt.id, partnerTag(pt.id), sb[pt.id])).join('')}${hasNone ? card('none', partnerTag(''), sb.none) : ''}</div>` : '';
+  return `<div class="toolbar"><h2>Товары и склад</h2>
+    <input type="search" placeholder="Поиск по названию, артикулу" data-filter="pq" value="${esc(f('pq'))}" style="width:240px">
+    ${multi ? `<select data-filter="powner"><option value="">Склад всех партнёров</option>${D.partners.map(x => `<option value="${x.id}" ${own===x.id?'selected':''}>Склад: ${esc(x.name)}</option>`).join('')}${hasNone ? `<option value="none" ${own==='none'?'selected':''}>Без владельца</option>` : ''}</select>` : ''}
+    <select data-filter="parch"><option value="">Активные</option><option value="1" ${showArch?'selected':''}>Включая скрытые</option></select>
+    <button class="btn primary" data-act="newProduct">+ Товар</button></div>
+  ${cards}
+  ${own ? `<div class="note info small-text">Показан склад: <b>${own==='none' ? 'без владельца' : esc(partnerName(own))}</b> — только его количество и его закупочная цена. Нажмите на карточку ещё раз, чтобы показать всех.</div>` : ''}
+  <div class="card table-wrap">${list.length ? `<table><thead><tr><th>Товар</th><th>Артикул</th><th>Категория</th><th class="num">Цена продажи</th><th class="num">Ср. закупка</th><th class="num">Остаток</th>${multi && !own ? '<th>По партнёрам</th>' : ''}<th class="num">На сумму</th><th></th></tr></thead><tbody>
+    ${list.map(p => {
+      const st = own ? stockOf(stock, p.id, ow) : (stock[p.id]||0);
+      const c = own ? cost[KEY(p.id, ow)] : cost[p.id];
+      const stCls = st < 0 ? 'bad' : (!own && num(p.minStock) > 0 && st <= num(p.minStock) ? 'warn' : '');
+      return `<tr><td>${esc(p.name)} ${p.archived?'<span class="badge">скрыт</span>':''}</td><td class="muted">${esc(p.sku||'')}</td><td class="muted">${esc(p.category||'')}</td>
+      <td class="num">${p.price ? money(num(p.price)) : '—'}</td><td class="num">${c!==undefined ? money(c) : '—'}</td>
+      <td class="num">${stCls ? `<span class="badge ${stCls}">${qtyf(st)}</span>` : qtyf(st)}</td>
+      ${multi && !own ? `<td class="small-text">${stockBreakdown(stock, p.id) || '<span class="muted">—</span>'}</td>` : ''}
+      <td class="num">${c!==undefined ? money(valOf(p)) : '—'}</td>
+      <td class="actions"><button class="btn small" data-act="adjust" data-id="${p.id}">Корректировка остатка</button> <button class="btn small" data-act="editProduct" data-id="${p.id}">Изменить</button></td></tr>`; }).join('')}
+    </tbody><tfoot><tr><td colspan="${multi && !own ? 7 : 6}" class="num muted">Итого на складе${own ? ' — ' + (own==='none' ? 'без владельца' : esc(partnerName(own))) : ''} по закупочной цене</td><td class="num"><b>${money(total)}</b></td><td></td></tr></tfoot></table>`
+    : `<div class="empty">${own ? 'У этого партнёра пока нет товара.' : 'Товаров пока нет. Нажмите «+ Товар» или добавьте новый товар прямо в приходе.'}</div>`}</div>
+  ${D.adjustments.length ? `<div class="card table-wrap"><h3>Корректировки остатков (инвентаризация, списания)</h3><table><thead><tr><th>Дата</th><th>Товар</th>${multi?'<th>Чей</th>':''}<th class="num">Изменение</th><th>Причина</th><th></th></tr></thead><tbody>
+    ${D.adjustments.slice().sort((a,b) => b.date.localeCompare(a.date)).slice(0,30).map(a => `<tr><td>${fmtDate(a.date)}</td><td>${esc(pname(a.productId))}</td>${multi?`<td>${partnerTag(a.owner)}</td>`:''}<td class="num">${a.qty>0?'+':''}${qtyf(num(a.qty))}</td><td>${esc(a.reason||'')}</td><td class="actions"><button class="btn small danger" data-act="delAdjust" data-id="${a.id}">Отменить</button></td></tr>`).join('')}
+  </tbody></table></div>` : ''}`;
+}
+ACTIONS.ownerFilter = id => { S.filters.powner = S.filters.powner === id ? '' : id; render(); };
+ACTIONS.newProduct = () => productForm();
+ACTIONS.editProduct = id => productForm(prod(id));
+function productForm(p){
+  const isNew = !p; p = p || { name:'', sku:'', category:'', price:'', minStock:'', note:'', archived:false };
+  const cats = [...new Set(D.products.map(x => x.category).filter(Boolean))];
+  openModal(isNew ? 'Новый товар' : 'Товар: ' + p.name, `
+    ${D.partners.length > 1 ? '<p class="muted small-text" style="margin-top:-6px">Товар общий для каталога. Чей он — указывается в приходе: один и тот же товар могут закупать оба партнёра, остаток считается у каждого отдельно.</p>' : ''}
+    <div class="form-grid">
+      <label class="f" style="grid-column:1/-1">Название *<input id="pName" value="${esc(p.name)}"></label>
+      <label class="f">Артикул<input id="pSku" value="${esc(p.sku)}"></label>
+      <label class="f">Категория<input id="pCat" list="catList" value="${esc(p.category)}"><datalist id="catList">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
+      <label class="f">Цена продажи<input id="pPrice" type="number" step="any" min="0" value="${esc(p.price)}"></label>
+      <label class="f">Минимальный остаток (для напоминания)<input id="pMin" type="number" step="any" min="0" value="${esc(p.minStock)}"></label>
+      <label class="f" style="grid-column:1/-1">Заметка<textarea id="pNote">${esc(p.note)}</textarea></label>
+      ${isNew ? '' : `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pArch" style="width:auto" ${p.archived?'checked':''}> Скрыть товар (больше не продаётся)</label>`}
+    </div>`, () => {
+      const name = $('#pName').value.trim(); if(!name){ say('Укажите название'); return false; }
+      const data = { name, sku:$('#pSku').value.trim(), category:$('#pCat').value.trim(), price:$('#pPrice').value, minStock:$('#pMin').value, note:$('#pNote').value, archived: !!$('#pArch')?.checked };
+      if(isNew){ const np = { id:uid('p'), ...data }; D.products.push(np); addLog('Новый товар','Товар',np.id,name); }
+      else { Object.assign(p, data); addLog('Изменён товар','Товар',p.id,name); }
+      changed();
+    }, isNew ? '' : `<button class="btn danger" data-act="delProduct" data-id="${p.id}">Удалить</button>`);
+}
+ACTIONS.delProduct = async id => {
+  const used = D.receipts.some(r => r.items.some(i => i.productId===id)) || D.orders.some(o => o.items.some(i => i.productId===id)) || D.adjustments.some(a => a.productId===id);
+  if(used){ say('По этому товару уже есть приходы или заказы, поэтому удалить его нельзя — иначе собьются отчёты. Отметьте «Скрыть товар».'); return; }
+  if(!await ask('Удалить товар?')) return;
+  const p = prod(id); D.products = D.products.filter(x => x.id !== id); addLog('Удалён товар','Товар',id,p.name); closeModal(); changed();
+};
+ACTIONS.adjust = id => {
+  const p = prod(id), m = stockMap(), multi = D.partners.length > 1;
+  const defOwner = S.filters.powner && S.filters.powner !== 'none' ? S.filters.powner : (stockOwners(m, id).find(x => x.qty > 0 && x.owner)?.owner || pref('lastOwner') || D.partners[0].id);
+  const legacy = stockOf(m, id, '') !== 0;
+  openModal('Корректировка остатка: ' + p.name, `
+    <p class="muted">Укажите, сколько на самом деле лежит на складе, — разница сохранится как корректировка с причиной.</p>
+    <div class="form-grid">
+      ${multi ? `<label class="f">Чей товар<select id="aOwner">${D.partners.map(x => `<option value="${x.id}" ${defOwner===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}${legacy ? '<option value="">Без владельца</option>' : ''}</select></label>` : ''}
+      <label class="f">Сейчас по учёту<input id="aCur" disabled></label>
+      <label class="f">Фактический остаток<input id="aQty" type="number" step="any"></label>
+      <label class="f">Дата<input id="aDate" type="date" value="${today()}"></label>
+      <label class="f" style="grid-column:1/-1">Причина<input id="aReason" list="reasons" placeholder="Инвентаризация, брак, потеря…"><datalist id="reasons"><option value="Инвентаризация"><option value="Брак"><option value="Потеря"><option value="Для себя / подарок"></datalist></label>
+    </div>`, () => {
+      const ow = multi ? $('#aOwner').value : (D.partners[0]?.id || '');
+      const st = stockOf(stockMap(), id, ow);
+      const diff = num($('#aQty').value) - st;
+      if(diff === 0) return;
+      const a = { id:uid('a'), date:$('#aDate').value || today(), productId:id, owner:ow, qty:diff, reason:$('#aReason').value.trim() || 'Корректировка' };
+      D.adjustments.push(a); addLog('Корректировка остатка','Склад',a.id, `${p.name}${multi ? ' (' + partnerName(ow) + ')' : ''}: ${diff>0?'+':''}${qtyf(diff)} (${a.reason})`); changed();
+    });
+  const fill = () => { const ow = multi ? $('#aOwner').value : (D.partners[0]?.id || ''); const st = stockOf(m, id, ow); $('#aCur').value = qtyf(st) + ' шт.'; $('#aQty').value = st; };
+  fill(); $('#aOwner')?.addEventListener('change', fill);
+};
+ACTIONS.delAdjust = async id => {
+  const a = D.adjustments.find(x => x.id === id); if(!a || !await ask('Отменить эту корректировку?')) return;
+  D.adjustments = D.adjustments.filter(x => x.id !== id); addLog('Отменена корректировка','Склад',id, `${pname(a.productId)}: ${qtyf(num(a.qty))}`, a); changed();
+};
+
+/* ================== Строки товаров (общий редактор) ================== */
+let M = null; // состояние открытой формы
+function productOptions(sel, allowNew){
+  const all = D.products.filter(p => !p.archived || p.id === sel).sort((a,b) => a.name.localeCompare(b.name,'ru'));
+  return `<option value="">— выберите товар —</option>` + (allowNew ? `<option value="__new">➕ Новый товар…</option>` : '') +
+    all.map(p => `<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)}${p.sku?' ('+esc(p.sku)+')':''}</option>`).join('');
+}
+function rowOwnerOptions(sel){
+  return (sel ? '' : `<option value="" selected>— чей? —</option>`) + D.partners.map(p => `<option value="${p.id}" ${sel===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
+}
+function itemsEditorHtml(priceLabel){
+  return `<div class="table-wrap"><table class="items"><thead><tr><th>Товар</th><th id="ownerHead">Чей</th><th class="num">Кол-во</th><th class="num">${priceLabel}</th><th class="num">Сумма</th><th></th></tr></thead><tbody id="itemsBody"></tbody></table></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><button class="btn small" type="button" id="addRow">+ Добавить строку</button><b id="itemsTotal"></b></div>`;
+}
+function renderItemRows(){
+  const pf = M.pf, body = $('#itemsBody'), oc = M.ownerCol();
+  $('#ownerHead').style.display = oc ? '' : 'none';
+  body.innerHTML = M.rows.map((r,i) => `<tr>
+    <td style="min-width:200px"><select data-i="${i}" data-f="productId">${productOptions(r.productId, M.allowNew)}</select>${M.hint ? `<div class="small-text muted" id="hint${i}">${M.hint(r)}</div>` : ''}</td>
+    <td style="width:140px;${oc ? '' : 'display:none'}"><select data-i="${i}" data-f="owner" style="${r.owner ? '' : 'border-color:var(--bad);background:var(--bad-soft)'}">${rowOwnerOptions(r.owner)}</select></td>
+    <td style="width:100px"><input data-i="${i}" data-f="qty" type="number" step="any" min="0" value="${esc(r.qty)}"></td>
+    <td style="width:120px"><input data-i="${i}" data-f="${pf}" type="number" step="any" min="0" value="${esc(r[pf])}"></td>
+    <td class="num" id="sum${i}" style="width:100px">${money(num(r.qty)*num(r[pf]))}</td>
+    <td><button class="btn small danger" type="button" data-del="${i}" title="Убрать строку">✕</button></td></tr>`).join('');
+  updateItemsTotal();
+}
+function updateItemsTotal(){
+  M.rows.forEach((r,i) => { const s = $('#sum'+i); if(s) s.textContent = money(num(r.qty)*num(r[M.pf])); const h = $('#hint'+i); if(h && M.hint) h.innerHTML = M.hint(r); });
+  $('#itemsTotal').textContent = 'Итого: ' + money(lineSum(M.rows, M.pf));
+}
+function bindItemsEditor(){
+  const body = $('#itemsBody');
+  body.addEventListener('input', e => { const el = e.target; if(el.dataset.f && el.tagName === 'INPUT'){ M.rows[+el.dataset.i][el.dataset.f] = el.value; updateItemsTotal(); } });
+  body.addEventListener('change', async e => { const el = e.target; if(el.tagName !== 'SELECT') return;
+    const r = M.rows[+el.dataset.i];
+    if(el.dataset.f === 'owner'){ r.owner = el.value; if(M.onOwner) M.onOwner(r); renderItemRows(); return; }
+    if(el.value === '__new'){
+      const np = await askNewProduct();
+      if(!M) return;
+      if(np) r.productId = np.id;
+    } else r.productId = el.value;
+    if(M.onPick) M.onPick(r); renderItemRows(); });
+  body.addEventListener('click', e => { const b = e.target.closest('[data-del]'); if(b){ M.rows.splice(+b.dataset.del,1); if(!M.rows.length) M.rows.push(blankRow()); renderItemRows(); } });
+  $('#addRow').addEventListener('click', () => { M.rows.push(blankRow()); renderItemRows(); });
+  renderItemRows();
+}
+const blankRow = () => ({ productId:'', qty:1, [M.pf]:'', owner: M.defaultOwner ? M.defaultOwner() : '' });
+function cleanRows(){ return M.rows.filter(r => r.productId && num(r.qty) > 0).map(r => ({ productId:r.productId, owner:r.owner || '', qty:num(r.qty), [M.pf]:num(r[M.pf]) })); }
+function needProducts(){ if(!D.products.length){ say('Сначала добавьте хотя бы один товар — во вкладке «Товары и склад» или прямо в приходе.'); return true; } return false; }
+
+/* ================== Приходы ================== */
+function viewReceipts(){
+  const m = f('rm'), q = f('rq').toLowerCase(), ow = f('rcown');
+  const list = D.receipts.filter(r => (!m || r.date.startsWith(m)) && (!ow || r.items.some(i => i.owner === ow)) && (!q || ((r.supplier||'')+' '+r.items.map(i => pname(i.productId)).join(' ')+' '+(r.note||'')).toLowerCase().includes(q)))
+    .sort((a,b) => b.date.localeCompare(a.date) || b.no - a.no);
+  const allItems = list.flatMap(r => r.items).filter(i => !ow || i.owner === ow);
+  const sum = lineSum(allItems, 'cost');
+  const edited = id => D.log.some(l => l.entity === 'Приход' && l.id === id && l.action !== 'Новый приход');
+  return `<div class="toolbar"><h2>Приходы товара</h2>
+    <input type="search" placeholder="Поиск: поставщик, товар" data-filter="rq" value="${esc(f('rq'))}" style="width:220px">
+    ${monthOptions('rm', D.receipts)}
+    ${D.partners.length > 1 ? ownerFilterSelect('rcown') : ''}
+    <button class="btn primary" data-act="newReceipt">+ Приход</button></div>
+  <div class="card table-wrap">${list.length ? `<table><thead><tr><th>№</th><th>Дата</th><th>Поставщик</th><th>Товары</th><th class="num">Сумма</th><th></th></tr></thead><tbody>
+    ${list.map(r => `<tr><td>${r.no}</td><td>${fmtDate(r.date)}</td><td>${esc(r.supplier||'—')}${r.note?`<div class="muted small-text">${esc(r.note)}</div>`:''}</td>
+      <td class="small-text">${r.items.map(i => `<div style="margin-bottom:3px${ow && i.owner!==ow ? ';opacity:.4' : ''}">${itemTag(i)} ${esc(pname(i.productId))} — ${qtyf(num(i.qty))} × ${money(num(i.cost))}</div>`).join('')}</td>
+      <td class="num">${money(receiptTotal(r))}${splitText(r.items,'cost')}</td>
+      <td class="actions">${edited(r.id) ? `<button class="btn small" data-act="history" data-id="${r.id}">История</button> ` : ''}<button class="btn small" data-act="editReceipt" data-id="${r.id}">Исправить</button></td></tr>`).join('')}
+    </tbody><tfoot><tr><td colspan="4" class="num muted">Итого по списку${ow ? ' (только ' + esc(partnerName(ow)) + ')' : ''}</td><td class="num"><b>${money(sum)}</b>${ow ? '' : splitText(allItems,'cost')}</td><td></td></tr></tfoot></table>`
+    : '<div class="empty">Приходов нет. Нажмите «+ Приход», когда получите товар от поставщика.</div>'}</div>`;
+}
+ACTIONS.newReceipt = () => receiptForm();
+ACTIONS.editReceipt = id => receiptForm(D.receipts.find(r => r.id === id));
+function lastCost(pid, ow){
+  const rs = D.receipts.filter(r => r.items.some(i => i.productId === pid)).sort((a,b) => b.date.localeCompare(a.date) || b.no - a.no);
+  for(const r of rs){ const i = r.items.find(x => x.productId === pid && (!ow || x.owner === ow)); if(i) return i.cost; }
+  return rs.length ? rs[0].items.find(i => i.productId === pid).cost : '';
+}
+function receiptForm(r){
+  const isNew = !r, multi = D.partners.length > 1;
+  const suppliers = [...new Set(D.receipts.map(x => x.supplier).filter(Boolean))];
+  let owner;
+  const lo = pref('lastOwner') || D.meta.lastOwner;
+  if(isNew) owner = lo && D.partners.some(p => p.id === lo) ? lo : D.partners[0].id;
+  else { const os = [...new Set(r.items.map(i => i.owner || ''))]; owner = os.length === 1 && os[0] ? os[0] : 'mixed'; }
+  M = { pf:'cost', owner, allowNew:true, rows: isNew ? [] : r.items.map(i => ({...i})),
+    ownerCol: () => multi && M.owner === 'mixed',
+    defaultOwner: () => M.owner !== 'mixed' ? M.owner : '',
+    onPick: row => { if(row.productId && !num(row.cost)) row.cost = lastCost(row.productId, row.owner); } };
+  if(!M.rows.length) M.rows.push(blankRow());
+  openModal(isNew ? 'Новый приход товара' : `Исправление прихода №${r.no}`, `
+    ${isNew ? '' : '<div class="note info small-text">Исправления сохраняются в историю. Меняется только этот приход — другие приходы того же товара не затрагиваются.</div>'}
+    <div class="form-grid">
+      ${multi ? `<label class="f">Чей приход *<select id="rOwner">${D.partners.map(x => `<option value="${x.id}" ${owner===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="mixed" ${owner==='mixed'?'selected':''}>Разные — указать в каждой строке</option></select></label>` : ''}
+      <label class="f">Дата<input id="rDate" type="date" value="${isNew ? today() : r.date}"></label>
+      <label class="f">Поставщик<input id="rSup" list="supList" value="${esc(isNew?'':r.supplier||'')}"><datalist id="supList">${suppliers.map(s => `<option value="${esc(s)}">`).join('')}</datalist></label>
+      <label class="f">Комментарий<input id="rNote" value="${esc(isNew?'':r.note||'')}"></label>
+    </div>${itemsEditorHtml('Цена закупки за шт.')}
+    ${isNew ? '' : '<label class="f" style="margin-top:12px">Причина исправления (необязательно)<input id="rWhy" placeholder="Например: ошиблась в количестве"></label>'}`,
+    () => {
+      if(M.owner !== 'mixed') M.rows.forEach(x => x.owner = M.owner);
+      if(!multi) M.rows.forEach(x => x.owner = D.partners[0].id);
+      const items = cleanRows(); if(!items.length){ say('Добавьте хотя бы один товар с количеством'); return false; }
+      if(items.some(i => !i.owner)){ say('Укажите в каждой строке, чей товар.'); return false; }
+      if(M.owner !== 'mixed') setPref('lastOwner', M.owner);
+      const data = { date:$('#rDate').value || today(), supplier:$('#rSup').value.trim(), note:$('#rNote').value.trim(), items, owner:M.owner };
+      if(isNew){
+        const nr = { id:uid('r'), no:nextNo('receipts'), ...data, created:new Date().toISOString() };
+        D.receipts.push(nr); addLog('Новый приход','Приход',nr.id, `№${nr.no}${multi && M.owner!=='mixed' ? ' (' + partnerName(M.owner) + ')' : ''}, ${items.length} поз. на ${money(receiptTotal(nr))}`);
+      } else {
+        const before = JSON.parse(JSON.stringify(r));
+        Object.assign(r, data); r.updated = new Date().toISOString();
+        const why = $('#rWhy').value.trim();
+        addLog('Исправлен приход','Приход',r.id, `№${r.no}: было ${money(receiptTotal(before))}, стало ${money(receiptTotal(r))}${why ? ' — '+why : ''}`, before);
+        const st = stockMap(); const keys = [...new Set(r.items.concat(before.items).map(i => KEY(i.productId, i.owner)))];
+        const neg = keys.filter(k => (st[k]||0) < 0).map(k => { const [pid, ow] = k.split('|'); return pname(pid) + (multi ? ' (' + partnerName(ow) + ')' : ''); });
+        if(neg.length) setTimeout(() => say('Внимание: после исправления остаток стал отрицательным: ' + neg.join(', ') + '. Проверьте количество или продажи.'), 50);
+      }
+      changed();
+    }, isNew ? '' : `<button class="btn danger" data-act="delReceipt" data-id="${r.id}">Удалить приход</button>`);
+  bindItemsEditor();
+  $('#rOwner')?.addEventListener('change', e => { M.owner = e.target.value; if(M.owner !== 'mixed') M.rows.forEach(x => x.owner = M.owner); renderItemRows(); });
+}
+ACTIONS.delReceipt = async id => {
+  const r = D.receipts.find(x => x.id === id); if(!r || !await ask(`Удалить приход №${r.no}? Остатки уменьшатся. Запись об удалении останется в истории.`)) return;
+  D.receipts = D.receipts.filter(x => x.id !== id); addLog('Удалён приход','Приход',id, `№${r.no} на ${money(receiptTotal(r))}`, r); closeModal(); changed();
+};
+ACTIONS.history = id => {
+  const entries = D.log.filter(l => l.id === id).slice().reverse();
+  openModal('История изменений', entries.map(l => `<div class="hist"><div><b>${esc(l.action)}</b> <span class="muted small-text">${fmtTime(l.at)}${l.by ? ' · ' + esc(l.by) : ''}</span></div><div>${esc(l.summary)}</div>
+    ${l.before && l.before.items ? `<div class="small-text muted" style="margin-top:4px">Было: ${fmtDate(l.before.date)}${l.before.supplier?', '+esc(l.before.supplier):''}<br>${l.before.items.map(i => `${itemTag(i)} ${esc(pname(i.productId))} — ${qtyf(num(i.qty))} × ${money(num(i.cost ?? i.price))}`).join('<br>')}</div>` : ''}</div>`).join('') || '<div class="empty">Нет записей</div>', null);
+};
+
+/* ================== Заказы ================== */
+function viewOrders(){
+  const m = f('om'), st = f('os'), q = f('oq').toLowerCase(), ow = f('orown');
+  const list = D.orders.filter(o => (!m || o.date.startsWith(m)) && (!ow || o.items.some(i => i.owner === ow)) && (!st || (st==='work' ? ['new','paid','shipped'].includes(o.status) : o.status === st)) &&
+    (!q || ((o.customer||'')+' '+(o.phone||'')+' '+(o.note||'')+' '+o.items.map(i => pname(i.productId)).join(' ')+' '+o.no).toLowerCase().includes(q)))
+    .sort((a,b) => b.date.localeCompare(a.date) || b.no - a.no);
+  const saleItems = list.filter(o => CONFIRMED.has(o.status)).flatMap(o => o.items).filter(i => !ow || i.owner === ow);
+  const sum = lineSum(saleItems, 'price');
+  const pendItems = list.filter(o => PENDING.has(o.status)).flatMap(o => o.items).filter(i => !ow || i.owner === ow);
+  const pendSum = lineSum(pendItems, 'price');
+  return `<div class="toolbar"><h2>Заказы</h2>
+    <input type="search" placeholder="Поиск: клиент, телефон, товар, №" data-filter="oq" value="${esc(f('oq'))}" style="width:240px">
+    <select data-filter="os"><option value="">Все статусы</option><option value="work" ${st==='work'?'selected':''}>В работе</option>${Object.entries(STATUSES).map(([k,[t]]) => `<option value="${k}" ${st===k?'selected':''}>${t}</option>`).join('')}</select>
+    ${monthOptions('om', D.orders)}
+    ${D.partners.length > 1 ? ownerFilterSelect('orown') : ''}
+    <button class="btn primary" data-act="newOrder">+ Заказ</button></div>
+  <div class="card table-wrap">${list.length ? `<table><thead><tr><th>№</th><th>Дата</th><th>Клиент</th><th>Источник</th><th>Товары</th><th class="num">Сумма</th><th>Статус</th><th></th></tr></thead><tbody>
+    ${list.map(o => `<tr><td>${o.no}</td><td>${fmtDate(o.date)}</td><td>${esc(o.customer||'—')}${o.phone?`<div class="muted small-text">${esc(o.phone)}</div>`:''}</td>
+      <td>${esc(o.source||'')}</td><td class="small-text">${o.items.map(i => `<div style="margin-bottom:3px${ow && i.owner!==ow ? ';opacity:.4' : ''}">${itemTag(i)} ${esc(pname(i.productId))} ×${qtyf(num(i.qty))}</div>`).join('')}${o.note?`<div class="muted">${esc(o.note)}</div>`:''}</td>
+      <td class="num">${money(orderTotal(o))}${splitText(o.items,'price')}</td>
+      <td><select data-status-of="${o.id}" style="width:auto">${Object.entries(STATUSES).map(([k,[t]]) => `<option value="${k}" ${o.status===k?'selected':''}>${t}</option>`).join('')}</select>${o.doneDate && o.doneDate !== o.date ? `<div class="muted small-text">деньги ${fmtDate(o.doneDate)}</div>` : ''}${PENDING.has(o.status) ? '<div class="small-text" style="color:var(--warn)">⏳ ожидается</div>' : ''}</td>
+      <td class="actions"><button class="btn small" data-act="editOrder" data-id="${o.id}">Открыть</button></td></tr>`).join('')}
+    </tbody><tfoot><tr><td colspan="5" class="num muted">Получено — выполненные заказы по списку${ow ? ', только ' + esc(partnerName(ow)) : ''}</td><td class="num"><b>${money(sum)}</b>${ow ? '' : splitText(saleItems,'price')}</td><td colspan="2"></td></tr>
+      ${pendItems.length ? `<tr><td colspan="5" class="num muted">⏳ Ожидается — заказы в работе (ещё не забрали)</td><td class="num" style="color:var(--warn)"><b>${money(pendSum)}</b>${ow ? '' : splitText(pendItems,'price')}</td><td colspan="2"></td></tr>` : ''}</tfoot></table>`
+    : '<div class="empty">Заказов нет</div>'}</div>`;
+}
+async function setOrderStatus(id, status){
+  const o = D.orders.find(x => x.id === id); if(!o || o.status === status) return;
+  if(SALE.has(status) && !SALE.has(o.status)){ const short = shortages(o.items, o.id); if(short.length && !await ask('Не хватает на складе:\n' + short.join('\n') + '\n\nВсё равно сменить статус?', 'Сменить', false)){ render(); return; } }
+  const old = o.status; o.status = status;
+  setDoneDate(o, old);
+  addLog('Статус заказа','Заказ',o.id, `№${o.no}: ${STATUSES[old][0]} → ${STATUSES[status][0]}`); changed();
+}
+// дата получения денег: ставится, когда заказ становится «Выполнен», и убирается, если статус сменили обратно
+function setDoneDate(o, oldStatus, explicit){
+  if(CONFIRMED.has(o.status)){
+    if(explicit) o.doneDate = explicit;
+    else if(!CONFIRMED.has(oldStatus)) o.doneDate = oldStatus ? today() : o.date; // новый заказ, сразу выполненный — в день заказа
+    if(o.doneDate && o.doneDate < o.date) o.doneDate = o.date;
+  } else delete o.doneDate;
+}
+// нехватка по паре товар+партнёр
+function shortages(items, excludeId){
+  const st = stockMap(excludeId), need = {};
+  items.forEach(i => { const k = KEY(i.productId, i.owner); need[k] = (need[k]||0) + num(i.qty); });
+  return Object.entries(need).filter(([k,q]) => q > (st[k]||0)).map(([k,q]) => { const [pid, ow] = k.split('|');
+    return `• ${pname(pid)}${D.partners.length > 1 ? ' (' + partnerName(ow) + ')' : ''}: нужно ${qtyf(q)}, есть ${qtyf(st[k]||0)}`; });
+}
+ACTIONS.newOrder = () => orderForm();
+ACTIONS.editOrder = id => orderForm(D.orders.find(o => o.id === id));
+function orderForm(o){
+  if(needProducts()) return;
+  const isNew = !o, multi = D.partners.length > 1;
+  const st = stockMap(isNew ? null : o.id), cost = costMap();
+  // чей товар продаём по умолчанию: у кого он есть на складе (больше всего)
+  const autoOwner = pid => { const l = D.partners.map(p => ({ id:p.id, q:stockOf(st, pid, p.id) })).filter(x => x.q > 0).sort((a,b) => b.q - a.q); return l.length ? l[0].id : ''; };
+  M = { pf:'price', rows: isNew ? [] : o.items.map(i => ({...i})),
+    ownerCol: () => multi,
+    defaultOwner: () => '',
+    onPick: row => { const p = prod(row.productId); if(p && !num(row.price)) row.price = p.price || '';
+      if(multi && row.productId && (!row.owner || stockOf(st, row.productId, row.owner) <= 0)){ const a = autoOwner(row.productId); if(a) row.owner = a; }
+      if(!multi) row.owner = D.partners[0].id; },
+    hint: row => { if(!row.productId) return '';
+      const parts = multi ? D.partners.map(p => `${esc(p.name)}: ${qtyf(stockOf(st, row.productId, p.id))}`).join(' · ') : qtyf(st[row.productId]||0);
+      const c = row.owner ? cost[KEY(row.productId, row.owner)] : cost[row.productId];
+      return `на складе — ${parts}${c ? ' · закупка ' + money(c) : ''}`; } };
+  if(!M.rows.length) M.rows.push(blankRow());
+  const customers = [...new Set(D.orders.map(x => x.customer).filter(Boolean))];
+  openModal(isNew ? 'Новый заказ' : `Заказ №${o.no}`, `
+    <div class="form-grid">
+      <label class="f">Дата<input id="oDate" type="date" value="${isNew ? today() : o.date}"></label>
+      <label class="f">Источник<select id="oSrc">${SOURCES.map(s => `<option ${(isNew ? 'OLX' : o.source)===s?'selected':''}>${s}</option>`).join('')}</select></label>
+      <label class="f">Статус<select id="oStatus">${Object.entries(STATUSES).map(([k,[t]]) => `<option value="${k}" ${(isNew?'new':o.status)===k?'selected':''}>${t}</option>`).join('')}</select></label>
+      <label class="f">Клиент<input id="oCust" list="custList" value="${esc(isNew?'':o.customer||'')}"><datalist id="custList">${customers.map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
+      <label class="f">Телефон<input id="oPhone" value="${esc(isNew?'':o.phone||'')}"></label>
+      <label class="f">Доставка / ТТН<input id="oDel" value="${esc(isNew?'':o.delivery||'')}"></label>
+      <label class="f" id="oDoneWrap">Деньги получены (дата)<input id="oDone" type="date" value="${isNew ? '' : (o.doneDate || (CONFIRMED.has(o.status) ? o.date : ''))}"></label>
+    </div>
+    ${multi ? '<p class="muted small-text" style="margin:0 0 6px">«Чей» подставляется сам — тот партнёр, у кого этот товар есть на складе. Если товар есть у обоих, выберите, чей продаёте.</p>' : ''}
+    ${itemsEditorHtml('Цена продажи за шт.')}
+    <label class="f" style="margin-top:12px">Комментарий<textarea id="oNote">${esc(isNew?'':o.note||'')}</textarea></label>`,
+    async () => {
+      if(!multi) M.rows.forEach(x => x.owner = D.partners[0].id);
+      const items = cleanRows(); if(!items.length){ say('Добавьте хотя бы один товар'); return false; }
+      if(items.some(i => !i.owner)){ say('Укажите в каждой строке, чей товар продаётся.'); return false; }
+      const status = $('#oStatus').value;
+      if(SALE.has(status)){ const short = shortages(items, isNew ? null : o.id); if(short.length && !await ask('Не хватает на складе:\n' + short.join('\n') + '\n\nВсё равно сохранить заказ?', 'Сохранить', false)) return false; }
+      const data = { date:$('#oDate').value || today(), source:$('#oSrc').value, status, customer:$('#oCust').value.trim(), phone:$('#oPhone').value.trim(), delivery:$('#oDel').value.trim(), note:$('#oNote').value.trim(), items };
+      const doneTouched = CONFIRMED.has(status) ? $('#oDone').value : '';
+      if(isNew){ const no = { id:uid('o'), no:nextNo('orders'), ...data, created:new Date().toISOString() }; setDoneDate(no, undefined, doneTouched); D.orders.push(no); addLog('Новый заказ','Заказ',no.id, `№${no.no} на ${money(orderTotal(no))}${no.customer?', '+no.customer:''}`); }
+      else { const before = JSON.parse(JSON.stringify(o)); Object.assign(o, data); setDoneDate(o, before.status, doneTouched); addLog('Изменён заказ','Заказ',o.id, `№${o.no}: ${money(orderTotal(before))} → ${money(orderTotal(o))}${before.status !== o.status ? ', ' + STATUSES[before.status][0] + ' → ' + STATUSES[o.status][0] : ''}`, before); }
+      changed();
+    }, isNew ? '' : `<button class="btn danger" data-act="delOrder" data-id="${o.id}">Удалить</button>`);
+  bindItemsEditor();
+  // поле «Деньги получены» видно только у выполненного заказа; по умолчанию — сегодня (или дата заказа для нового)
+  const stSel = $('#oStatus'), doneIn = $('#oDone');
+  const syncDone = () => {
+    const on = CONFIRMED.has(stSel.value);
+    $('#oDoneWrap').style.display = on ? '' : 'none';
+    if(on && !doneIn.value) doneIn.value = isNew ? ($('#oDate').value || today()) : today();
+  };
+  stSel.addEventListener('change', () => { if(!CONFIRMED.has(stSel.value)) doneIn.value = ''; syncDone(); });
+  syncDone();
+}
+ACTIONS.delOrder = async id => {
+  const o = D.orders.find(x => x.id === id); if(!o || !await ask(`Удалить заказ №${o.no}? Если заказ просто не состоялся, лучше поставить статус «Отменён».`)) return;
+  D.orders = D.orders.filter(x => x.id !== id); addLog('Удалён заказ','Заказ',id, `№${o.no} на ${money(orderTotal(o))}`, o); closeModal(); changed();
+};
+
+/* ================== Расходы ================== */
+function viewExpenses(){
+  const m = f('em') || (f('em')==='' && S.filters.em===undefined ? today().slice(0,7) : '');
+  const list = D.expenses.filter(e => !m || e.date.startsWith(m)).sort((a,b) => b.date.localeCompare(a.date));
+  const sum = list.reduce((a,e) => a + num(e.amount), 0);
+  const byCat = {}; list.forEach(e => byCat[e.category||'Прочее'] = (byCat[e.category||'Прочее']||0) + num(e.amount));
+  if(S.filters.em === undefined) S.filters.em = m;
+  return `<div class="toolbar"><h2>Расходы</h2>${monthOptions('em', D.expenses)}<button class="btn primary" data-act="newExpense">+ Расход</button></div>
+  <p class="muted small-text" style="margin-top:-6px">Сюда — всё, кроме закупки товара: реклама, доставка, упаковка, комиссии. Закупка вносится во вкладке «Приходы».</p>
+  <div class="cols">
+    <div class="card table-wrap" style="grid-column:span 2">${list.length ? `<table><thead><tr><th>Дата</th><th>Категория</th><th>Чей</th><th>Комментарий</th><th class="num">Сумма</th><th></th></tr></thead><tbody>
+      ${list.map(e => `<tr><td>${fmtDate(e.date)}</td><td>${esc(e.category)}</td><td>${e.payer ? badge([partnerName(e.payer), e.payer==='shared'?'blue':'']) : '<span class="badge warn">не указан</span>'}</td><td>${esc(e.note||'')}</td><td class="num">${money(num(e.amount))}</td><td class="actions"><button class="btn small" data-act="editExpense" data-id="${e.id}">Изменить</button></td></tr>`).join('')}
+      </tbody><tfoot><tr><td colspan="4" class="num muted">Итого</td><td class="num"><b>${money(sum)}</b></td><td></td></tr></tfoot></table>` : '<div class="empty">Расходов нет</div>'}</div>
+    ${list.length ? `<div class="card"><h3>По категориям</h3><table><tbody>${Object.entries(byCat).sort((a,b) => b[1]-a[1]).map(([c,v]) => `<tr><td>${esc(c)}</td><td class="num">${money(v)}</td><td class="num muted">${fmtN(v/sum*100,0)}%</td></tr>`).join('')}</tbody></table></div>` : ''}
+  </div>`;
+}
+ACTIONS.newExpense = () => expenseForm();
+ACTIONS.editExpense = id => expenseForm(D.expenses.find(e => e.id === id));
+function expenseForm(e){
+  const isNew = !e;
+  const cats = [...new Set(EXP_CATS.concat(D.expenses.map(x => x.category).filter(Boolean)))];
+  openModal(isNew ? 'Новый расход' : 'Расход', `<div class="form-grid">
+      <label class="f">Дата<input id="eDate" type="date" value="${isNew ? today() : e.date}"></label>
+      <label class="f">Категория<input id="eCat" list="eCats" value="${esc(isNew ? '' : e.category)}" placeholder="Реклама, доставка…"><datalist id="eCats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
+      <label class="f">Сумма<input id="eAmt" type="number" step="any" min="0" value="${isNew ? '' : e.amount}"></label>
+      <label class="f">Чей расход<select id="ePayer">${ownerOptions(isNew ? '' : e.payer, true)}</select></label>
+      <label class="f" style="grid-column:1/-1">Комментарий<input id="eNote" value="${esc(isNew ? '' : e.note||'')}"></label></div>`,
+    () => {
+      const amount = num($('#eAmt').value); if(amount <= 0){ say('Укажите сумму'); return false; }
+      const data = { date:$('#eDate').value || today(), category:$('#eCat').value.trim() || 'Прочее', amount, note:$('#eNote').value.trim(), payer:$('#ePayer').value };
+      if(isNew){ const ne = { id:uid('e'), ...data }; D.expenses.push(ne); addLog('Новый расход','Расход',ne.id, `${data.category}: ${money(amount)}`); }
+      else { const before = {...e}; Object.assign(e, data); addLog('Изменён расход','Расход',e.id, `${data.category}: ${money(num(before.amount))} → ${money(amount)}`, before); }
+      changed();
+    }, isNew ? '' : `<button class="btn danger" data-act="delExpense" data-id="${e.id}">Удалить</button>`);
+  // реклама по умолчанию делится пополам, остальное — на того, кто платил последним
+  const sel = $('#ePayer'), cat = $('#eCat');
+  const auto = () => { if(!sel.dataset.touched) sel.value = /реклам/i.test(cat.value) ? 'shared' : (pref('lastOwner') || D.meta.lastOwner || D.partners[0].id); };
+  if(isNew || !e.payer) auto();
+  cat.addEventListener('input', auto); sel.addEventListener('change', () => sel.dataset.touched = '1');
+}
+ACTIONS.delExpense = async id => {
+  const e = D.expenses.find(x => x.id === id); if(!e || !await ask('Удалить расход?')) return;
+  D.expenses = D.expenses.filter(x => x.id !== id); addLog('Удалён расход','Расход',id, `${e.category}: ${money(num(e.amount))}`, e); closeModal(); changed();
+};
+
+/* ================== Отчёты ================== */
+function periodRange(k='r'){
+  const t = today(), p = f(k+'p') || 'month';
+  if(p === 'month') return [t.slice(0,8)+'01', t];
+  if(p === 'prev'){ const d = new Date(); const s = new Date(d.getFullYear(), d.getMonth()-1, 1), e = new Date(d.getFullYear(), d.getMonth(), 0); return [iso(s), iso(e)]; }
+  if(p === '30') return [addDays(t,-29), t];
+  if(p === '90') return [addDays(t,-89), t];
+  if(p === 'year') return [t.slice(0,4)+'-01-01', t];
+  if(p === 'all'){ const ds = D.orders.map(o => o.date).concat(D.receipts.map(r => r.date), D.expenses.map(e => e.date)).sort(); return [ds[0] || t, t]; }
+  return [f(k+'from') || t.slice(0,8)+'01', f(k+'to') || t];
+}
+function periodSelect(k, from, to){
+  const p = f(k+'p') || 'month';
+  return `<select data-filter="${k}p">${[['month','Этот месяц'],['prev','Прошлый месяц'],['30','Последние 30 дней'],['90','Последние 90 дней'],['year','С начала года'],['all','Всё время'],['custom','Свой период']].map(([v,t]) => `<option value="${v}" ${p===v?'selected':''}>${t}</option>`).join('')}</select>
+    ${p === 'custom' ? `<input type="date" data-filter="${k}from" value="${from}"> — <input type="date" data-filter="${k}to" value="${to}">` : `<span class="muted">${fmtDate(from)} — ${fmtDate(to)}</span>`}`;
+}
+function viewReports(){
+  const [from, to] = periodRange(); const own = f('rown') || undefined; const a = analytics(from, to, own); const p = f('rp') || 'month';
+  const months = monthly(12, own); const maxV = Math.max(1, ...months.map(m => Math.max(m.revenue, Math.abs(m.net))));
+  const rows = a.rows.filter(r => !r.p.archived || r.qty > 0 || r.stock > 0);
+  const best = rows.filter(r => r.qty > 0 && r.profit > 0).sort((x,y) => y.profitWeek - x.profitWeek).slice(0,5);
+  const worst = rows.filter(r => r.stock > 0 || (r.margin !== null && r.margin < 10)).map(r => {
+    let score, why;
+    if(r.qty === 0 && r.stock > 0){ score = 3e9 + r.frozen; why = `нет продаж за период${r.idle!==null ? `, последняя ${r.idle} дн. назад` : ', ни разу не продавался'}; заморожено ${money(r.frozen)}`; }
+    else if(r.margin !== null && r.margin < 10){ score = 2e9 - r.margin; why = `маржа всего ${fmtN(r.margin,0)}%`; }
+    else { score = r.daysStock; why = `запаса хватит на ${fmtN(r.daysStock,0)} дн.; заморожено ${money(r.frozen)}`; }
+    return { r, score, why };
+  }).filter(x => x.score > 60).sort((x,y) => y.score - x.score).slice(0,5);
+  const sortKey = f('rsort') || 'profitWeek';
+  const sorted = rows.slice().sort((x,y) => { const v = r => sortKey==='name' ? 0 : (r[sortKey] === Infinity ? 1e12 : (r[sortKey] ?? -1e12)); return sortKey==='name' ? x.p.name.localeCompare(y.p.name,'ru') : v(y) - v(x); });
+  return `<div class="toolbar"><h2>Отчёты</h2>
+    <select data-filter="rp">${[['month','Этот месяц'],['prev','Прошлый месяц'],['30','Последние 30 дней'],['90','Последние 90 дней'],['year','С начала года'],['all','Всё время'],['custom','Свой период']].map(([k,t]) => `<option value="${k}" ${p===k?'selected':''}>${t}</option>`).join('')}</select>
+    ${p === 'custom' ? `<input type="date" data-filter="rfrom" value="${from}"> — <input type="date" data-filter="rto" value="${to}">` : `<span class="muted">${fmtDate(from)} — ${fmtDate(to)}</span>`}
+    <select data-filter="rown"><option value="">Весь магазин</option>${D.partners.map(x => `<option value="${x.id}" ${own===x.id?'selected':''}>Только ${esc(x.name)}</option>`).join('')}</select>
+    <button class="btn" onclick="window.print()">Печать</button></div>
+  ${own ? `<div class="note info small-text">Показаны только товары партнёра «${esc(partnerName(own))}», его расходы и половина общих.</div>` : ''}
+  <div class="grid">
+    ${kpi('Выручка', money(a.revenue))}
+    ${kpi('Себестоимость проданного', money(a.cogs))}
+    ${kpi('Валовая прибыль', money(a.gross) + (a.revenue ? ` <span class="small-text muted">${fmtN(a.gross/a.revenue*100,0)}%</span>` : ''), a.gross>=0?'pos':'neg')}
+    ${kpi('Расходы', money(a.expenses))}
+    ${kpi('Чистая прибыль', money(a.net), a.net>=0?'pos':'neg')}
+    ${kpi('Заказов', a.orders)}
+    ${kpi('Средний чек', money(a.avgCheck))}
+    ${kpi('Закуплено товара (приходы)', money(a.purchases))}
+    ${pendingKpi(a.pending)}
+  </div>
+  <p class="muted small-text" style="margin-top:-6px">Выручка и прибыль — только по выполненным заказам (деньги получены). Посылки в работе показаны отдельно в «Ожидается» и попадут в выручку в день, когда заказ станет «Выполнен».</p>
+  <div class="card"><h3>💰 Движение денег за период</h3>
+    <p class="muted small-text" style="margin-top:-4px">Сколько денег реально пришло и ушло. Это не прибыль: закупленный товар ещё может лежать на складе.</p>
+    <table><tbody>
+      <tr><td>Пришло от продаж</td><td class="num" style="color:var(--good)">+ ${money(a.revenue)}</td></tr>
+      <tr><td>Ушло на закупку товара (приходы)</td><td class="num" style="color:var(--bad)">− ${money(a.purchases)}</td></tr>
+      <tr><td>Ушло на расходы</td><td class="num" style="color:var(--bad)">− ${money(a.expenses)}</td></tr>
+      <tr><td><b>Итого денег ${a.revenue - a.purchases - a.expenses >= 0 ? 'прибавилось' : 'убавилось'}</b></td><td class="num"><b>${money(a.revenue - a.purchases - a.expenses)}</b></td></tr>
+      ${a.pending.orders ? `<tr><td class="muted">⏳ Ещё в пути — ожидается, если посылки заберут (${a.pending.orders} ${plural(a.pending.orders,'заказ','заказа','заказов')})</td><td class="num muted">+ ${money(a.pending.revenue)}</td></tr>` : ''}
+    </tbody></table></div>
+  <div class="cols">
+    <div class="card"><h3>👍 Самые перспективные товары</h3><p class="muted small-text">Больше всего прибыли в неделю за выбранный период.</p>
+      ${best.length ? `<table><tbody>${best.map((r,i) => `<tr><td>${i+1}. ${esc(r.p.name)}</td><td class="num">${money(r.profitWeek)}/нед.</td><td class="num muted">${qtyf(r.qty)} шт., маржа ${fmtN(r.margin,0)}%</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Нет продаж за период</div>'}</div>
+    <div class="card"><h3>👎 Самые неперспективные товары</h3><p class="muted small-text">Не продаются, низкая маржа или слишком большой запас.</p>
+      ${worst.length ? `<table><tbody>${worst.map(({r,why},i) => `<tr><td>${i+1}. ${esc(r.p.name)}<div class="muted small-text">${why}</div></td><td class="num">${qtyf(r.stock)} шт.</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Проблемных товаров нет</div>'}</div>
+  </div>
+  <div class="card"><h3>Выручка и чистая прибыль по месяцам</h3>
+    <div class="legend"><span>Выручка</span><span class="p">Чистая прибыль</span></div>
+    <div class="bars">${months.map(m => `<div class="bar-col"><div class="bar-pair"><div class="bar" style="height:${m.revenue/maxV*100}%" title="Выручка ${money(m.revenue)}"></div><div class="bar ${m.net<0?'n':'p'}" style="height:${Math.abs(m.net)/maxV*100}%" title="Прибыль ${money(m.net)}"></div></div><div class="bar-label">${m.label}</div></div>`).join('')}</div></div>
+  <div class="card table-wrap"><div class="toolbar"><h3 style="margin:0 auto 0 0">Все товары за период</h3>
+    <select data-filter="rsort">${[['profitWeek','по прибыли в неделю'],['rev','по выручке'],['qty','по количеству продаж'],['margin','по марже'],['frozen','по замороженным деньгам'],['daysStock','по дням запаса'],['name','по названию']].map(([k,t]) => `<option value="${k}" ${sortKey===k?'selected':''}>Сортировать ${t}</option>`).join('')}</select></div>
+    ${sorted.length ? `<table><thead><tr><th>Товар</th><th>Оценка</th><th class="num">Продано</th><th class="num">Выручка</th><th class="num">Прибыль</th><th class="num">Маржа</th><th class="num">Продаж в нед.</th><th class="num">Остаток</th><th class="num">Запаса на</th><th class="num">Заморожено</th></tr></thead><tbody>
+    ${sorted.map(r => `<tr><td>${esc(r.p.name)}</td><td>${badge(r.tag)}</td><td class="num">${qtyf(r.qty)}</td><td class="num">${money(r.rev)}</td><td class="num">${money(r.profit)}</td>
+      <td class="num">${r.margin===null ? '—' : fmtN(r.margin,0)+'%'}</td><td class="num">${fmtN(r.perWeek,1)}</td><td class="num">${qtyf(r.stock)}</td>
+      <td class="num">${r.daysStock===Infinity ? '∞' : (r.stock>0 ? fmtN(r.daysStock,0)+' дн.' : '—')}</td><td class="num">${money(r.frozen)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Нет товаров</div>'}
+  </div>
+  ${Object.keys(a.expByCat).length ? `<div class="card"><h3>Расходы по категориям</h3><table><tbody>${Object.entries(a.expByCat).sort((x,y) => y[1]-x[1]).map(([c,v]) => `<tr><td>${esc(c)}</td><td class="num">${money(v)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  <p class="muted small-text">Как считается: прибыль = выручка − себестоимость (средняя закупочная цена по всем приходам) − расходы. В выручку идут только выполненные заказы, по дате получения денег. Заказы в работе — в «Ожидается». Отменённые заказы и возвраты не учитываются.</p>`;
+}
+
+/* ================== Партнёры ================== */
+function viewPartners(){
+  const [from, to] = periodRange('pa'), t = today();
+  const first = D.orders.map(o => o.date).concat(D.receipts.map(r => r.date), D.expenses.map(e => e.date), D.payouts.map(x => x.date)).sort()[0] || t;
+  const noOwner = D.receipts.filter(r => r.items.some(i => !i.owner)).length;
+  const sb = stockByOwner();
+  const noPayer = D.expenses.filter(e => !e.payer).length;
+  const sharedSum = D.expenses.filter(e => e.payer === 'shared' && e.date >= from && e.date <= to).reduce((a,e) => a + num(e.amount), 0);
+  const line = (label, v, opt={}) => `<tr><td>${opt.b?'<b>':''}${label}${opt.b?'</b>':''}${opt.hint?`<div class="muted small-text">${opt.hint}</div>`:''}</td><td class="num" ${opt.color?`style="color:${opt.color}"`:''}>${opt.b?'<b>':''}${v}${opt.b?'</b>':''}</td></tr>`;
+  let html = `<div class="toolbar"><h2>Партнёры</h2>${periodSelect('pa', from, to)}</div>`;
+  if(noOwner) html += `<div class="note">В ${noOwner} приход(ах) есть строки без владельца — этот товар не попадает ни к одному партнёру. Откройте такие приходы во вкладке «Приходы» («Исправить») и укажите, чей товар.</div>`;
+  if(noPayer) html += `<div class="note">У ${noPayer} расход(ов) не указано, чей он. Откройте их во вкладке «Расходы» и выберите.</div>`;
+  html += `<div class="cols">` + D.partners.map(pt => {
+    const a = analytics(from, to, pt.id), all = analytics(first, t, pt.id);
+    const cash = all.revenue - all.purchases - all.expenses - all.payouts;
+    return `<div class="card"><div class="toolbar" style="margin-bottom:6px"><h2 style="font-size:17px">${esc(pt.name)}</h2>
+        <button class="btn small" data-act="renamePartner" data-id="${pt.id}">Имя и почта</button>
+        <button class="btn small primary" data-act="newPayout" data-id="${pt.id}">+ Забрал деньги</button></div>
+      <div class="muted small-text" style="margin-bottom:4px">За период</div>
+      <table><tbody>
+        ${line('Выручка с его товаров', money(a.revenue))}
+        ${line('Себестоимость проданного', '− ' + money(a.cogs))}
+        ${line('Расходы', '− ' + money(a.expenses), { hint:'свои + половина общих' })}
+        ${line('Чистая прибыль', money(a.net), { b:true, color: a.net >= 0 ? 'var(--good)' : 'var(--bad)' })}
+        ${line('Продано вещей / заказов', qtyf(a.rows.reduce((s,r) => s + r.qty, 0)) + ' / ' + a.orders)}
+        ${line('Вложил в закупку', money(a.purchases))}
+        ${line('Забрал денег', money(a.payouts))}
+      </tbody></table>
+      <div class="muted small-text" style="margin:12px 0 4px">Сейчас, за всё время</div>
+      <table><tbody>
+        ${line('Его товар на складе', qtyf(sb[pt.id].qty) + ' шт. · ' + money(all.stockValue), { hint: sb[pt.id].items + ' позиций, по закупочной цене' })}
+        ${line('Его деньги в кассе магазина', money(cash), { b:true, color: cash >= 0 ? 'var(--good)' : 'var(--bad)',
+          hint: cash >= 0 ? 'столько можно забрать, не трогая товар' : 'вложил в товар больше, чем пока вернулось с продаж' })}
+        ${all.pending.orders ? line('⏳ Ожидается с посылок в пути', money(all.pending.revenue), { color:'var(--warn)', hint: all.pending.orders + ' ' + plural(all.pending.orders,'заказ','заказа','заказов') + ' в работе, прибыль ≈ ' + money(all.pending.profit) + '; в кассу и прибыль ещё не входит' }) : ''}
+        ${line('Чистая прибыль за всё время', money(all.net))}
+      </tbody></table>
+      <details style="margin-top:10px"><summary class="small-text" style="cursor:pointer">Его товары на складе (${sb[pt.id].items})</summary>
+        ${(() => { const rows = all.rows.filter(r => r.stock > 0 && !r.p.archived).sort((x,y) => y.frozen - x.frozen);
+          return rows.length ? `<table style="margin-top:6px"><tbody>${rows.map(r => `<tr><td>${esc(r.p.name)}</td><td class="num">${qtyf(r.stock)} шт.</td><td class="num muted">${money(r.frozen)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Нет товара на складе</div>'; })()}
+      </details></div>`;
+  }).join('') + `</div>`;
+  html += `<div class="card"><h3>Общие расходы за период</h3><p>${money(sharedSum)} — по ${money(sharedSum / Math.max(1,D.partners.length))} на каждого. Расход становится общим, если при вводе выбрать «Общий — пополам» (для рекламы выбирается сам).</p></div>`;
+  const pays = D.payouts.filter(x => x.date >= from && x.date <= to).sort((a,b) => b.date.localeCompare(a.date));
+  html += `<div class="card table-wrap"><h3>Кто сколько забрал за период</h3>${pays.length ? `<table><thead><tr><th>Дата</th><th>Партнёр</th><th>Комментарий</th><th class="num">Сумма</th><th></th></tr></thead><tbody>
+    ${pays.map(x => `<tr><td>${fmtDate(x.date)}</td><td>${esc(partnerName(x.partnerId))}</td><td>${esc(x.note||'')}</td><td class="num">${money(num(x.amount))}</td><td class="actions"><button class="btn small danger" data-act="delPayout" data-id="${x.id}">Удалить</button></td></tr>`).join('')}
+    </tbody></table>` : '<div class="empty">Выплат за период не было</div>'}</div>
+  <p class="muted small-text">Как считается: выручка и себестоимость проданной вещи целиком идут её владельцу. Расходы — на того, кто указан, общие делятся поровну. «Деньги в кассе» = все продажи − все закупки − все расходы − всё, что забрал.</p>`;
+  return html;
+}
+ACTIONS.goNoOwner = () => { S.filters.powner = 'none'; S.tab = 'products'; render(); };
+ACTIONS.renamePartner = id => {
+  const pt = D.partners.find(x => x.id === id);
+  openModal('Партнёр', `<div class="form-grid" style="grid-template-columns:1fr"><label class="f">Имя<input id="ptName" value="${esc(pt.name)}"></label>
+    <label class="f">Почта для входа (нужна для общего доступа)<input id="ptEmail" type="email" value="${esc(pt.email || '')}"></label></div>`, () => {
+    const n = $('#ptName').value.trim(); if(!n){ say('Введите имя'); return false; }
+    const em = $('#ptEmail').value.trim().toLowerCase(); if(em && !validEmail(em)){ say('Почта указана с ошибкой'); return false; }
+    pt.name = n; pt.email = em; addLog('Переименован партнёр','Партнёр',id,n); changed();
+  });
+};
+ACTIONS.newPayout = id => {
+  openModal('Забрал деньги: ' + partnerName(id), `<div class="form-grid">
+      <label class="f">Дата<input id="poDate" type="date" value="${today()}"></label>
+      <label class="f">Сумма<input id="poAmt" type="number" step="any" min="0"></label>
+      <label class="f" style="grid-column:1/-1">Комментарий<input id="poNote" placeholder="Например: прибыль за октябрь"></label></div>`, () => {
+    const amount = num($('#poAmt').value); if(amount <= 0){ say('Укажите сумму'); return false; }
+    const x = { id:uid('po'), date:$('#poDate').value || today(), partnerId:id, amount, note:$('#poNote').value.trim() };
+    D.payouts.push(x); addLog('Выплата партнёру','Партнёр',x.id, `${partnerName(id)}: ${money(amount)}`); changed();
+  });
+};
+ACTIONS.delPayout = async id => {
+  const x = D.payouts.find(y => y.id === id); if(!x || !await ask('Удалить запись о выплате?')) return;
+  D.payouts = D.payouts.filter(y => y.id !== id); addLog('Удалена выплата','Партнёр',id, `${partnerName(x.partnerId)}: ${money(num(x.amount))}`, x); changed();
+};
+
+/* ================== Настройки ================== */
+function viewSettings(){
+  const lb = pref('lastBackup') || D.meta.lastBackup;
+  return `<div class="toolbar"><h2>Настройки и данные</h2></div>
+  <div class="cols">
+    ${isManager() ? '' : `<div class="card"><h3>Магазин</h3><div class="form-grid">
+      <label class="f">Название<input id="setShop" value="${esc(D.meta.shop)}"></label>
+      <label class="f">Валюта<input id="setCur" value="${esc(D.meta.currency)}"></label></div>
+      <button class="btn primary" data-act="saveSettings">Сохранить</button></div>`}
+    ${cloudSettingsCard()}
+    ${isManager() ? '' : `<div class="card"><h3>${S.mode === 'cloud' ? 'Резервная копия' : 'Файл данных'}</h3>
+      <p>${S.mode === 'cloud' ? 'Данные хранятся в облаке. Для подстраховки можно скачать копию всех данных в файл.' : S.mode === 'file' ? `Данные сохраняются в файл <b>«${esc(S.handle.name)}»</b> автоматически после каждого изменения.` : 'Данные хранятся в браузере. Регулярно скачивайте файл данных.'}</p>
+      <p class="muted small-text">Последняя резервная копия: ${lb ? fmtTime(lb) : 'ещё не делалась'}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" data-act="backup">Скачать резервную копию</button>
+        ${S.mode === 'file' ? '<button class="btn" data-act="saveNow">Сохранить сейчас</button>' : ''}
+        ${S.mode === 'cloud' ? '' : fsSupported ? '<button class="btn" data-act="switchFile">Открыть другой файл</button>' : `<label class="btn">Загрузить файл данных<input type="file" accept=".json" id="impFile" hidden onchange="importAsk(this)"></label>`}
+      </div></div>`}
+    ${S.mode === 'cloud' ? '' : `<div class="card"><h3>Автоматические версии по дням</h3>
+      <p class="muted small-text">CRM сама хранит состояние на конец каждого дня за последние 14 дней — без файлов на компьютере. Если что-то случайно удалили или испортили, можно вернуться назад.</p>
+      <div id="snapList" class="muted small-text">Загрузка…</div></div>`}
+    <div class="card"><h3>Статистика базы</h3><table><tbody>
+      <tr><td>Товаров</td><td class="num">${D.products.length}</td></tr><tr><td>Приходов</td><td class="num">${D.receipts.length}</td></tr>
+      <tr><td>Заказов</td><td class="num">${D.orders.length}</td></tr><tr><td>Расходов</td><td class="num">${D.expenses.length}</td></tr>
+      <tr><td>Записей в истории</td><td class="num">${D.log.length}</td></tr></tbody></table></div>
+  </div>`;
+}
+async function fillSnapList(){
+  const list = ((await kvGet('snaps')) || []).slice().reverse();
+  const before = await kvGet('beforeRestore');
+  const el = $('#snapList'); if(!el) return;
+  const t = today();
+  el.innerHTML = (before ? `<div style="margin-bottom:8px"><button class="btn small" data-act="undoRestore">↩ Отменить последнее восстановление</button></div>` : '') +
+    (list.length ? `<table><tbody>${list.map(d => `<tr><td>${d === t ? 'Сегодня (текущее)' : fmtDate(d)}</td><td class="actions">${d === t ? '' : `<button class="btn small" data-act="restoreSnap" data-id="${d}">Вернуть эту версию</button>`}</td></tr>`).join('')}</tbody></table>` : 'Версии появятся после первых изменений.');
+}
+ACTIONS.restoreSnap = d => restoreSnapshot(d);
+async function importAsk(inp){ const fl = inp.files[0]; if(fl && await ask('Заменить текущие данные данными из файла?', 'Заменить')) importFromInput(fl); inp.value=''; }
+ACTIONS.undoRestore = async () => {
+  const txt = await kvGet('beforeRestore'); if(!txt || !await ask('Вернуть данные, которые были до восстановления?')) return;
+  D = normalize(JSON.parse(txt)); await kvSet('beforeRestore', null); addLog('Отмена восстановления','Данные','', 'Возвращены данные до восстановления'); changed();
+};
+ACTIONS.saveSettings =() => { D.meta.shop = $('#setShop').value.trim() || 'Мой магазин'; D.meta.currency = $('#setCur').value.trim() || '₴'; changed(); };
+ACTIONS.backup = downloadBackup;
+ACTIONS.saveNow = () => saveNow();
+ACTIONS.switchFile = async () => { if(S.dirty) await saveNow(); openFile(); };
+
+/* ================== Окна подтверждения (свои, вместо системных — Safari их блокирует) ================== */
+function ask(msg, okText='Да', danger=true, cancelText='Отмена'){
+  return new Promise(resolve => {
+    $('#dlg').innerHTML = `<div style="white-space:pre-line;margin-bottom:16px">${esc(msg)}</div><div class="footer">${cancelText ? `<button class="btn" id="dlgNo">${esc(cancelText)}</button>` : ''}<button class="btn ${danger?'danger':'primary'}" id="dlgYes" style="${danger?'border-color:var(--bad)':''}">${esc(okText)}</button></div>`;
+    $('#dlgBg').classList.add('open');
+    const done = v => { $('#dlgBg').classList.remove('open'); $('#dlg').innerHTML = ''; resolve(v); };
+    $('#dlgYes').onclick = () => done(true);
+    if($('#dlgNo')) $('#dlgNo').onclick = () => done(false);
+    setTimeout(() => $('#dlgYes')?.focus(), 30);
+  });
+}
+const say = msg => ask(msg, 'Понятно', false, '');
+function askNewProduct(){
+  return new Promise(resolve => {
+    $('#dlg').innerHTML = `<h2>Новый товар</h2><div class="form-grid">
+        <label class="f" style="grid-column:1/-1">Название *<input id="npName"></label>
+        <label class="f">Цена продажи<input id="npPrice" type="number" step="any" min="0"></label></div>
+      <div class="footer"><button class="btn" id="npNo">Отмена</button><button class="btn primary" id="npYes">Создать</button></div>`;
+    $('#dlgBg').classList.add('open');
+    const done = v => { $('#dlgBg').classList.remove('open'); $('#dlg').innerHTML = ''; resolve(v); };
+    $('#npNo').onclick = () => done(null);
+    $('#npYes').onclick = () => {
+      const name = $('#npName').value.trim();
+      if(!name){ $('#npName').style.borderColor = 'var(--bad)'; $('#npName').focus(); return; }
+      const ex = D.products.find(p => p.name.trim().toLowerCase() === name.toLowerCase());
+      if(ex){ done(ex); return; } // такой товар уже есть — используем его, без дубля
+      const np = { id:uid('p'), name, price:$('#npPrice').value, sku:'', category:'', minStock:'', note:'', archived:false };
+      D.products.push(np); addLog('Новый товар','Товар',np.id, name);
+      done(np);
+    };
+    $('#npName').addEventListener('keydown', e => { if(e.key === 'Enter') $('#npYes').click(); });
+    setTimeout(() => $('#npName')?.focus(), 30);
+  });
+}
+
+/* ================== Модальное окно ================== */
+let modalSave = null;
+function openModal(title, body, onSave, extraLeft=''){
+  modalSave = onSave;
+  $('#modal').innerHTML = `<h2>${esc(title)}</h2>${body}<div class="footer">${extraLeft ? `<div style="margin-right:auto">${extraLeft}</div>` : ''}
+    <button class="btn" id="mCancel">${onSave ? 'Отмена' : 'Закрыть'}</button>${onSave ? '<button class="btn primary" id="mSave">Сохранить</button>' : ''}</div>`;
+  $('#modalBg').classList.add('open');
+  $('#mCancel').onclick = closeModal;
+  if(onSave) $('#mSave').onclick = async () => { const fn = modalSave; if(fn && (await fn()) !== false) closeModal(); };
+  setTimeout(() => $('#modal input:not([type=date]),#modal select')?.focus(), 30);
+}
+function closeModal(){ $('#modalBg').classList.remove('open'); $('#modal').innerHTML = ''; modalSave = null; M = null; if(S.mode === 'cloud') setTimeout(cloudTick, 400); }
+$('#modalBg').addEventListener('mousedown', e => { if(e.target.id === 'modalBg') closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && $('#modalBg').classList.contains('open') && !$('#dlgBg').classList.contains('open')) closeModal(); });
+
+// Если что-то пойдёт не так — показываем текст ошибки на экране, а не пустую страницу
+function showFatal(msg){
+  let box = document.getElementById('fatal');
+  if(!box){ box = document.createElement('div'); box.id = 'fatal'; box.className = 'note'; box.style.cssText = 'margin:16px;border-color:#f0b4b4;background:#fdecec'; document.body.prepend(box); }
+  box.innerHTML = '<b>Ошибка в программе.</b> Сделайте скриншот и пришлите его. Ваши данные не тронуты.<br><code class="small-text">' + esc(msg) + '</code>';
+}
+window.addEventListener('error', e => showFatal((e.message || 'ошибка') + (e.lineno ? ' (строка ' + e.lineno + ')' : '')));
+
+(async () => {
+  try{ await withTimeout(Promise.race([startScreen(), new Promise(r => setTimeout(r, 3500))]), 4000); }
+  catch(e){
+    // запасной путь: открываем данные из localStorage, не дожидаясь хранилища
+    try{
+      if(lsGet(CLOUD_CFG_KEY)){ showFatal('Не удалось запустить: ' + e.message); return; }
+      let saved = null; try{ saved = localStorage.getItem('moya-crm-mirror'); }catch(_){}
+      D = saved ? normalize(JSON.parse(saved)) : emptyData(); S.mode = fsSupported ? null : 'browser';
+      if(S.mode) boot(); else showFatal('Не удалось запустить: ' + e.message);
+    }catch(e2){ showFatal(e2.message); }
+  }
+})();
+</script></body></html>
